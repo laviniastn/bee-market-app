@@ -18,14 +18,14 @@ public class SpringdocConfig {
                 .info(new Info().title("Spring Doc").version("1.0.0").description("Spring doc"));
     }
 
-//    @Bean
-//    public GroupedOpenApi groupedOpenApiByUsers(){
-//        String [] paths = {"/users/**"};
-//        return GroupedOpenApi.builder()
-//                .group("Users Operations")
-//                .pathsToMatch(paths)
-//                .build();
-//    }
+    @Bean
+    public GroupedOpenApi groupedOpenApiByUsers(){
+        String [] paths = {"/users/**"};
+        return GroupedOpenApi.builder()
+                .group("Users Operations")
+                .pathsToMatch(paths)
+                .build();
+    }
 
     @Bean
     public GroupedOpenApi groupedOpenApiByRoles(){
