@@ -32,10 +32,10 @@ public class UserServiceTest {
     Set<Role> roles = new HashSet<>();
     @BeforeEach
     public void SetUp() {
-        Role role = new Role(1, Role.ROLE_TEACHER);
+        Role role = new Role(1, Role.ROLE_BEEKEEPER);
         roles.add(role);
-        users.add(new User(0,"Lavinia","Stan", "teacher@gmail.com","12345", roles));
-        user= new User(1,"Ana","Pop", "teacher@gmail.com","12345", roles);
+        users.add(new User(0,"Lavinia","Stan", "beekeeper@gmail.com","12345", roles));
+        user= new User(1,"Ana","Pop", "client@gmail.com","12345", roles);
 
     }
 
@@ -87,10 +87,10 @@ public class UserServiceTest {
         /**
          *  GIVEN
          */
-        Role expectedRole = new Role(1, Role.ROLE_STUDENT);
+        Role expectedRole = new Role(1, Role.ROLE_CLIENT);
         Set<Role> expectedRoles = new HashSet<>();
         expectedRoles.add(expectedRole);
-        User expectedUser= new User(1,"Ana","Pop", "student@gmail.com","12345", expectedRoles);
+        User expectedUser= new User(1,"Ana","Pop", "client@gmail.com","12345", expectedRoles);
         given(userRepository.findById(any())).willReturn(Optional.ofNullable(user));
         given(userRepository.save(any())).willReturn(expectedUser);
 

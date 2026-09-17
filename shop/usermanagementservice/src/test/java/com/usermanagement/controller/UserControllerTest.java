@@ -57,11 +57,11 @@ public class UserControllerTest {
     public void test_userController_getUserById() throws Exception {
 
         Set<Role> roles = new HashSet<>();
-        roles.add(new Role(0,Role.ROLE_STUDENT));
+        roles.add(new Role(0,Role.ROLE_CLIENT));
 
         String passwordEncode = PasswordHash.hashPassword("12345");
 
-        User user = new User("Ana","Pop","student@gmail.com" , passwordEncode, roles);
+        User user = new User("Ana","Pop","client@gmail.com" , passwordEncode, roles);
 
         given(userService.findById(any())).willReturn(user);
 
@@ -100,11 +100,11 @@ public class UserControllerTest {
     public void test_userController_deleteUserById() throws Exception {
 
         Set<Role> roles = new HashSet<>();
-        roles.add(new Role(0,Role.ROLE_STUDENT));
+        roles.add(new Role(0,Role.ROLE_CLIENT));
 
         String passwordEncode = PasswordHash.hashPassword("12345");
 
-        User user = new User("Ana","Pop","student@gmail.com" , passwordEncode, roles);
+        User user = new User("Ana","Pop","client@gmail.com" , passwordEncode, roles);
 
         given(userService.findById(any())).willReturn(user);
 
@@ -118,17 +118,17 @@ public class UserControllerTest {
     public void test_userController_deleteUserByEmail() throws Exception {
 
         Set<Role> roles = new HashSet<>();
-        roles.add(new Role(0,Role.ROLE_STUDENT));
+        roles.add(new Role(0,Role.ROLE_CLIENT));
 
         String passwordEncode = PasswordHash.hashPassword("12345");
 
-        User user = new User("Ana","Pop","student@gmail.com" , passwordEncode, roles);
+        User user = new User("Ana","Pop","client@gmail.com" , passwordEncode, roles);
 
         given(userRepository.findByEmail(any())).willReturn(Optional.of(user));
 
 
         MvcResult mvcResult = mvc.perform(delete("/users/delete-user")
-                        .param("email","student@gmail.com"))
+                        .param("email","client@gmail.com"))
                 .andExpect(status().isOk())
                 .andReturn();
 

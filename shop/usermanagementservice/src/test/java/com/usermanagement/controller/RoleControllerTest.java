@@ -46,13 +46,13 @@ public class RoleControllerTest {
     @Test
     public void test_roleController_getRoleByName() throws Exception {
 
-        Role role = new Role(0,"ROLE_STUDENT");
+        Role role = new Role(0,"ROLE_CLIENT");
 
         given(roleService.findByName(any())).willReturn(role);
 
         MvcResult mvcResult = mvc.perform(MockMvcRequestBuilders
                         .get("/roles")
-                        .param("name","ROLE_STUDENT")
+                        .param("name","ROLE_CLIENT")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andReturn();
@@ -87,7 +87,7 @@ public class RoleControllerTest {
     @Test
     public void test_roleController_deleteRoleById() throws Exception {
 
-        Role role = new Role(0,"ROLE_STUDENT");
+        Role role = new Role(0,"ROLE_CLIENT");
 
         given(roleService.findByName(any())).willReturn(role);
 
@@ -100,12 +100,12 @@ public class RoleControllerTest {
     @Test
     public void test_roleController_deleteRoleByName() throws Exception {
 
-        Role role = new Role(0,"ROLE_STUDENT");
+        Role role = new Role(0,"ROLE_CLIENT");
 
         given(roleService.findByName(any())).willReturn(role);
 
         MvcResult mvcResult = mvc.perform(delete("/roles/delete-role")
-                        .param("name","ROLE_STUDENT"))
+                        .param("name","ROLE_CLIENT"))
                         .andExpect(status().isOk())
                         .andReturn();
 

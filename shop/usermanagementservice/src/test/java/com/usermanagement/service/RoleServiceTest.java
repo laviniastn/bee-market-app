@@ -31,8 +31,8 @@ public class RoleServiceTest {
     Role role;
     @BeforeEach
     public void SetUp() {
-        roles.add(new Role(0, Role.ROLE_STUDENT));
-        role = new Role(1, Role.ROLE_TEACHER);
+        roles.add(new Role(0, Role.ROLE_CLIENT));
+        role = new Role(1, Role.ROLE_BEEKEEPER);
 
     }
 
@@ -85,7 +85,7 @@ public class RoleServiceTest {
         /**
          *  GIVEN
          */
-        Role expectedRole = new Role(0, Role.ROLE_TEACHER);
+        Role expectedRole = new Role(0, Role.ROLE_BEEKEEPER);
 
         given(roleRepository.findById(any())).willReturn(Optional.ofNullable(roles.get(0)));
         given(roleRepository.save(any())).willReturn(expectedRole);
