@@ -10,7 +10,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.beeproducts</groupId>
-	<artifactId>shop</artifactId>
+	<artifactId>beeshop</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name/>
@@ -25,7 +25,8 @@
 	<modules>
 		<module>util</module>
 		<module>usermanagementservice</module>
-	</modules>
+        <module>productservice</module>
+    </modules>
 	<scm>
 		<connection/>
 		<developerConnection/>
