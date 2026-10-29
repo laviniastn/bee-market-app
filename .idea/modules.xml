@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/bee-market-app.iml" filepath="$PROJECT_DIR$/.idea/bee-market-app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/beemarket/beemarket.iml" filepath="$PROJECT_DIR$/beemarket/beemarket.iml" />
+      <module fileurl="file://$PROJECT_DIR$/beemarket/productservice/productservice.iml" filepath="$PROJECT_DIR$/beemarket/productservice/productservice.iml" />
+      <module fileurl="file://$PROJECT_DIR$/beemarket/usermanagementservice/usermanagementservice.iml" filepath="$PROJECT_DIR$/beemarket/usermanagementservice/usermanagementservice.iml" />
+      <module fileurl="file://$PROJECT_DIR$/beemarket/util/util.iml" filepath="$PROJECT_DIR$/beemarket/util/util.iml" />
+    </modules>
+  </component>
+</project>

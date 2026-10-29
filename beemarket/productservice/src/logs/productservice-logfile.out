@@ -1,0 +1,7 @@
+DEBUG http-nio-8086-exec-1 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-1 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-2 com.beemarket.controllers.CategoryController -CategoryController.getAllCategories(): {}
+DEBUG http-nio-8086-exec-1 com.beemarket.controllers.CategoryController -CategoryController.getAllCategories(): {}
+DEBUG http-nio-8086-exec-2 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-3 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-2 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
