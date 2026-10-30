@@ -1,0 +1,14 @@
+footer {
+  text-align: center;
+  background-color: rgb(228, 178, 13);
+  color: white;
+  font-size: 10px;
+  text-decoration: none;
+  display: block;
+  position: fixed;
+  bottom: 0;
+  height: 25px;
+  align-content: center;
+  width: 100%;
+  padding: 1em;
+}
