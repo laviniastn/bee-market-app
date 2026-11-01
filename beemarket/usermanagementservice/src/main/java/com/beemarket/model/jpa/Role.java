@@ -12,8 +12,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor // Generates a constructor with all arguments.
 public class Role {
 
-    public static final String ROLE_CLIENT = "ROLE_CLIENT";
+    public static final String ROLE_CUSTOMER = "ROLE_CUSTOMER";
     public static final String ROLE_BEEKEEPER = "ROLE_BEEKEEPER";
+
+    public static final String ROLE_ADMIN = "ROLE_ADMIN";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

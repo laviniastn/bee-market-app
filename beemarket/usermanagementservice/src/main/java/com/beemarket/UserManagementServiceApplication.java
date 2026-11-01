@@ -24,15 +24,20 @@ public class UserManagementServiceApplication {
        return args -> {
 
            Set<Role> roles1 = new HashSet<>();
-           roles1.add(new Role(Role.ROLE_CLIENT));
+           roles1.add(new Role(Role.ROLE_CUSTOMER));
 
            Set<Role> roles2 = new HashSet<>();
            roles2.add(new Role(Role.ROLE_BEEKEEPER));
 
+           Set<Role> roles3 = new HashSet<>();
+           roles3.add(new Role(Role.ROLE_ADMIN));
+
            String passwordEncode = PasswordHash.hashPassword("12345");
 
-           userService.createRegistration(new RegistrationDTO("Ana","Pop","client@gmail.com" , passwordEncode), roles1);
+           userService.createRegistration(new RegistrationDTO("Ana","Pop","customer@gmail.com" , passwordEncode), roles1);
            userService.createRegistration(new RegistrationDTO("Lavinia","Stan","beekeeper@gmail.com", passwordEncode), roles2);
+           userService.createRegistration(new RegistrationDTO("Sara","Stan","admin@gmail.com", passwordEncode), roles3);
+
        };
    }
 }
