@@ -1,0 +1,116 @@
+.cnavbar {
+  display: flex;
+  flex-wrap: wrap;
+  height: 36px;
+  margin: 0;
+  gap: 310px;
+  background: white;
+}
+
+.cnavigation {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  height: 35px;
+  padding-left: 5px;
+  position: absolute;
+  right: 5px;
+}
+
+.cpnavigation {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  height: 35px;
+  padding-left: 5px;
+  position: absolute;
+  left: 40px;
+}
+
+.cpnavigation a {
+  text-decoration: none;
+  display: block;
+  padding: 1em;
+  color: #efcc00;
+  font-size: 10px;
+}
+
+.clogo {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  list-style: none;
+  margin: 0;
+  height: 36px;
+  position: absolute;
+  left: 0px;
+  background: white;
+}
+
+.clogo img {
+  display: block;
+  padding: 3px;
+}
+
+.cnavigation a {
+  text-decoration: none;
+  display: block;
+  padding: 1em;
+  color: #efcc00;
+  font-size: 10px;
+}
+
+.cnavigation a:active {
+  color: black;
+  transform: translateY(-5px);
+}
+
+.cnavigation a img {
+  padding: -4em;
+}
+
+@media all and (max-width: 800px) {
+  .cnavigation {
+    justify-content: space-around;
+  }
+}
+
+@media all and (max-width: 600px) {
+  .cnavigation {
+    flex-flow: column wrap;
+    padding: 0;
+  }
+  .cnavigation a {
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .cnavigation li:last-of-type a {
+    border-bottom: none;
+  }
+}
+.clink {
+  height: 30px;
+  width: 50px;
+  outline: none;
+  color: white;
+  background: #efcc00;
+  font-size: 10px;
+  text-decoration: none;
+  display: block;
+  padding: 1em;
+  border: none;
+  margin-top: 3px;
+  right: 0;
+}
+
+.clink:focus {
+  color: black;
+  transform: translateY(-5px);
+}

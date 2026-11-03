@@ -1,7 +1,13 @@
 import React from "react";
+import AdminNavbar from "./../../Navbar/AdminNavbar/AdminNavbar.js";
 
 const Admin = () => {
-  return <div>Admin</div>;
+  return (
+    <>
+      <AdminNavbar />
+      <main>Admin</main>
+    </>
+  );
 };
 
 export default Admin;

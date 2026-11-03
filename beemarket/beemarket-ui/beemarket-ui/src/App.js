@@ -6,24 +6,20 @@ import Home from "./modules/Home/Home";
 import Customer from "./modules/Users/Customer/Customer.js";
 import Admin from "./modules/Users/Admin/Admin.js";
 import BeeKeeper from "./modules/Users/BeeKeeper/BeeKeeper.js";
+
 import Login from "./modules/Login/Login";
 import {
   isUserLoggedIn,
-  getLoggedInUserEmail,
-  getLoggedInUserRole,
   hasUserLoggedInCustomerRole,
   hasUserLoggedInAdminRole,
   hasUserLoggedInSellerRole,
 } from "./services/AuthService";
 
-import { useState, useEffect } from "react";
-
 function App() {
-  const [userLogged] = useState(isUserLoggedIn());
-
   return (
     <BrowserRouter>
-      <Navbar />
+      {isUserLoggedIn() === false && <Navbar />}
+
       <Routes>
         {isUserLoggedIn() === false && <Route path="/" element={<Home />} />}
 

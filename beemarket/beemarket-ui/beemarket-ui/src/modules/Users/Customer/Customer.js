@@ -1,8 +1,13 @@
 import React from "react";
-// import "./Customer.css";
+import CustomerNavbar from "./../../Navbar/CustomerNavbar/CustomerNavbar.js";
 
 const Customer = () => {
-  return <div>Customer</div>;
+  return (
+    <>
+      <CustomerNavbar />
+      <main>Customer</main>
+    </>
+  );
 };
 
 export default Customer;

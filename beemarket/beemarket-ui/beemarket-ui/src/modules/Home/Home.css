@@ -16,7 +16,8 @@
 
 .box2 {
   width: 30%;
-  background-image: url("../../../src/asserts/home/homewall.JPG");
+  background-color: rgb(249, 247, 247);
+  /* background-image: url("../../../src/asserts/home/homewall.JPG"); */
   background-repeat: no-repeat;
   text-align: right;
   color: white;

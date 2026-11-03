@@ -1,8 +1,8 @@
 import React from "react";
 import "./Home.css";
-import HomeCarousel from "./components/HomeCarousel";
-import HomeCards from "./components/HomeCards";
-import { homeCards } from "../../utils/IConstants";
+// import HomeCarousel from "./components/HomeCarousel";
+// import HomeCards from "./components/HomeCards";
+// import { homeCards } from "../../utils/IConstants";
 
 const Home = () => {
   return (

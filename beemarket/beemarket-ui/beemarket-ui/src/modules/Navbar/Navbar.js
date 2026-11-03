@@ -1,6 +1,6 @@
 import React from "react";
 import "./Navbar.css";
-import logo from "../../../src/asserts/logo3.png";
+import logo from "../../../src/asserts/logo.png";
 import searchIcon from "../../../src/asserts/home/search-icon.png";
 import shoppingBag from "../../../src/asserts/home/shopping-bag.png";
 import login from "../../../src/asserts/home/login.png";
@@ -10,7 +10,7 @@ function Navbar() {
     <div className="navbar">
       <div className="logo">
         <a href="/">
-          <img src={logo} alt="" width="50" height="37" />
+          <img src={logo} alt="" width="40" height="25" />
         </a>
       </div>
       <ul className="navigation">
