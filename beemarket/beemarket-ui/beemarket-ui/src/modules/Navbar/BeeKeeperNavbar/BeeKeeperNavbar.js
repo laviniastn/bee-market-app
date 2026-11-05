@@ -35,7 +35,7 @@ function BeeKeeperNavbar() {
 
       <ul className="bknavigation">
         <li>
-          <button className="bklink" onClick={handleLogout}>
+          <button className="bkbutton" onClick={handleLogout}>
             Logout
           </button>
         </li>

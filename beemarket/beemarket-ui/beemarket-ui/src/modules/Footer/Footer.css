@@ -2,13 +2,16 @@ footer {
   text-align: center;
   background-color: #efcc00;
   color: white;
-  font-size: 10px;
+  font-size: 8px;
   text-decoration: none;
   display: block;
   position: fixed;
+  left: 0;
   bottom: 0;
-  height: 25px;
+  right: 0;
+  height: 10px;
   align-content: center;
   width: 100%;
-  padding: 1em;
+  padding: 0.5em;
+  padding-bottom: 1em;
 }

@@ -95,22 +95,27 @@
     border-bottom: none;
   }
 }
-.bklink {
-  height: 30px;
-  width: 50px;
-  outline: none;
-  color: white;
-  background: #efcc00;
-  font-size: 10px;
-  text-decoration: none;
-  display: block;
-  padding: 1em;
+.bkbutton {
+  display: inline-block;
+  outline: 0;
   border: none;
-  margin-top: 3px;
-  right: 0;
+  cursor: pointer;
+  font-weight: 400;
+  border-radius: 4px;
+  font-size: 10px;
+  height: 20px;
+  width: 30;
+  background-color: #efcc00;
+  color: white;
+  padding: 0 10px;
 }
 
-.bklink:focus {
+.bkbutton:hover {
+  background-color: #ffb921; /* Green */
+  color: white;
+}
+
+.bkbutton:focus {
   color: black;
   transform: translateY(-5px);
 }

@@ -42,7 +42,7 @@ function CustomerNavbar() {
           </a>
         </li>
         <li>
-          <button className="clink" onClick={handleLogout}>
+          <button className="cbutton" onClick={handleLogout}>
             Logout
           </button>
         </li>

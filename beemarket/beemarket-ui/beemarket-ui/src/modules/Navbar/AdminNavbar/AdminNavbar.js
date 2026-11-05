@@ -34,7 +34,7 @@ function AdminNavbar() {
       </ul>
       <ul className="anavigation">
         <li>
-          <button className="alink" onClick={handleLogout}>
+          <button className="abutton" onClick={handleLogout}>
             Logout
           </button>
         </li>

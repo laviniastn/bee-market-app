@@ -72,9 +72,9 @@ const Login = () => {
   return (
     <div className="login">
       <form className="loginForm" onSubmit={formik.handleSubmit}>
-        <p className="center">Sign in to your account</p>
+        <p className="center">Sign in</p>
         <label>
-          <p className="left">Email:</p>
+          <p>Email:</p>
           <input
             className="email"
             id="userEmail"
