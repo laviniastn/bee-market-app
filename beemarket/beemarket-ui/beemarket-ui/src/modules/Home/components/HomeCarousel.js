@@ -1,6 +1,6 @@
-import slide1 from "../../../../src/asserts/home/slide1.JPG";
-import slide2 from "../../../../src/asserts/home/slide2.JPG";
-import slide3 from "../../../../src/asserts/home/slide3.JPG";
+import slide1 from "../../../../src/asserts/home/slide1.jpg";
+import slide2 from "../../../../src/asserts/home/slide2.jpg";
+import slide3 from "../../../../src/asserts/home/slide3.jpg";
 import { Carousel } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./HomeCarousel.css";

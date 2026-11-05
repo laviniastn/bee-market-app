@@ -9,9 +9,9 @@ footer {
   left: 0;
   bottom: 0;
   right: 0;
-  height: 10px;
+  height: 12px;
   align-content: center;
   width: 100%;
-  padding: 0.5em;
-  padding-bottom: 1em;
+  padding-top: 1em;
+  padding-bottom: 1.5em;
 }

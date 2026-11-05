@@ -1,13 +1,13 @@
 import React from "react";
 import "./Home.css";
-// import HomeCarousel from "./components/HomeCarousel";
-// import HomeCards from "./components/HomeCards";
-// import { homeCards } from "../../utils/IConstants";
+import HomeCarousel from "./components/HomeCarousel";
+import HomeCards from "./components/HomeCards";
+import { homeCards } from "../../utils/IConstants";
 
 const Home = () => {
   return (
     <div className="home">
-      {/* <div className="box1">
+      <div className="box1">
         <center>
           <HomeCarousel />
         </center>
@@ -16,7 +16,7 @@ const Home = () => {
         <center>
           <HomeCards cards={homeCards} />
         </center>
-      </div> */}
+      </div>
     </div>
   );
 };

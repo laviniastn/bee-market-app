@@ -10,7 +10,7 @@ const HomeCard = (card) => {
           <Card.Title className="title">{card.title}</Card.Title>
           <Card.Text className="text">{card.text}</Card.Text>
           <a href={card.link}>
-            <button className="button">More Details</button>
+            <button className="hcbutton">More Details</button>
           </a>
         </Card.Body>
       </Card>

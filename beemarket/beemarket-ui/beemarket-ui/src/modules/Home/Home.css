@@ -8,18 +8,18 @@
 
 .box1 {
   width: 70%;
-  background-color: rgb(249, 247, 247);
+  background-color: white;
   text-align: right;
   color: white;
-  padding-top: 50px;
+  padding: 0px;
 }
 
 .box2 {
   width: 30%;
-  background-color: rgb(249, 247, 247);
+  background-color: white;
   /* background-image: url("../../../src/asserts/home/homewall.JPG"); */
   background-repeat: no-repeat;
   text-align: right;
   color: white;
-  padding-top: 50px;
+  padding-top: 15px;
 }
