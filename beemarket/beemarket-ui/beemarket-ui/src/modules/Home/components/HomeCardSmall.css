@@ -1,0 +1,58 @@
+.cardsmall {
+  width: 200px !important;
+  height: 200px !important;
+  box-sizing: border-box;
+  color: black;
+  background-color: white;
+  border-color: #efcc00;
+  padding: 5px;
+}
+
+@media (max-width: 576px) {
+  .cardsmall {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.bodysmall {
+  width: 200px;
+  height: 50px;
+}
+
+.imgsmall {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+
+.titlesmall {
+  margin-top: 0px;
+  font-size: 10px;
+  height: 15px;
+}
+
+.buttonsmall {
+  display: inline-block;
+  outline: 0;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  border-radius: 4px;
+  font-size: 10px;
+  height: 20px;
+  width: 30;
+  background-color: #efcc00;
+  color: white;
+  padding: 0 10px;
+}
+
+.buttonsmall:hover {
+  background-color: #ffb921; /* Green */
+  color: white;
+}
+
+.buttonsmall:focus {
+  color: black;
+  transform: translateY(-5px);
+}

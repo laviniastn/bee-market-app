@@ -3,7 +3,8 @@
   height: 300px;
   color: black;
   background-color: white;
-  border-color: #efcc00;
+  /* border-color: #efcc00; */
+  border: transparent;
 }
 
 .body {
