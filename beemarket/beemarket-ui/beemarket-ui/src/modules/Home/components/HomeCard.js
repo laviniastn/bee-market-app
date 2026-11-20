@@ -5,13 +5,17 @@ const HomeCard = (card) => {
   return (
     <div className="card">
       <Card>
-        <Card.Img className="img" variant="top" src={card.img} />
+        {card.img && <Card.Img className="img" variant="top" src={card.img} />}
         <Card.Body className="body">
-          <Card.Title className="title">{card.title}</Card.Title>
-          <Card.Text className="text">{card.text}</Card.Text>
-          <a href={card.link}>
-            <button className="hcbutton">More Details</button>
-          </a>
+          {card.title && (
+            <Card.Title className="title">{card.title}</Card.Title>
+          )}
+          {card.text && <Card.Text className="text">{card.text}</Card.Text>}
+          {card.link && (
+            <a href={card.link}>
+              <button className="hcbutton">More Details</button>
+            </a>
+          )}
         </Card.Body>
       </Card>
     </div>

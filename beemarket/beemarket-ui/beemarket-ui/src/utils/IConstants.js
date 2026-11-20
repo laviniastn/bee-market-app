@@ -8,6 +8,14 @@ const homeCards = [
   },
 ];
 
+const homeCard = {
+  title: "Our BeeKeepers Comunity",
+  text: "⬢ Commercial beekeepers control hundreds or thousands of colonies of bees. The most extensive own and operate up to 50,000 colonies of bees, and they produce millions of pounds of honey. The first major commercial beekeeper was Petro Prokopovych from Ukraine, operating 6,600 colonies in the early 19th century.",
+  text1:
+    "⬢ Our Beekeeping community bring together apiarists, hobbyists and researchers to share practical knowledge on hive management, pest control, and local nectar conditions. Because local microclimates strongly affect colony health, peer mentoring and regional groups play a major role alongside online forums and educational platforms.",
+  text2:
+    "⬢ Many beekeepers rely on local clubs, experienced mentors, and agricultural or university extension offices for region-specific advice on forage, weather, and pest pressures.",
+};
 const homeCardsSmall = [
   {
     id: 1,
@@ -38,8 +46,7 @@ const homeCardsSmall = [
 const homeCardsHoneyProcess = [
   {
     id: 1,
-    title: "1. Gathering Nectar",
-    img: require("../asserts/home/step1.jpg"),
+    img: require("../asserts/home/step0.png"),
   },
   {
     id: 2,
@@ -48,7 +55,7 @@ const homeCardsHoneyProcess = [
   },
   {
     id: 3,
-    title: "2. Passing the Baton (Trophallaxis)",
+    title: "2. Transform Nectar",
     img: require("../asserts/home/step2.jpg"),
   },
   {
@@ -76,4 +83,10 @@ const contactCards = [
   // },
 ];
 
-export { homeCards, homeCardsSmall, homeCardsHoneyProcess, contactCards };
+export {
+  homeCard,
+  homeCards,
+  homeCardsSmall,
+  homeCardsHoneyProcess,
+  contactCards,
+};
