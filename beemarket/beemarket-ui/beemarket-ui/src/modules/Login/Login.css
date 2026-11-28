@@ -16,7 +16,7 @@
 
 .loginForm {
   width: 200px;
-  height: 200px;
+  height: 220px;
   background-color: white;
   display: flex;
   flex-flow: column wrap;

@@ -1,43 +1,32 @@
 import React from "react";
 import "./AdminNavbar.css";
 import logo from "../../../../src/asserts/logo.png";
-import { logout } from "../../../services/AuthService";
 import { useNavigate } from "react-router-dom";
-import { isUserLoggedIn } from "../../../services/AuthService";
-
+import { getLoggedInUserEmail } from "../../../services/AuthService";
+import MenuIcon from "@mui/icons-material/Menu";
+import PersonIcon from "@mui/icons-material/Person";
 import { useState } from "react";
 
-function AdminNavbar() {
-  const [userLogged] = useState(isUserLoggedIn());
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    if (userLogged === true) logout();
-    navigate("/login");
-    window.location.reload();
-  };
+function AdminNavbar({ onMenuClick }) {
+  const [userLogged] = useState(getLoggedInUserEmail());
 
   return (
     <div className="anavbar">
       <div className="alogo">
         <a href="/">
-          <img src={logo} alt="" width="40" height="25" />
+          <img src={logo} alt="" width="38" height="25" />
         </a>
       </div>
       <ul className="apnavigation">
         <li>
-          <a href="/admin">Profile</a>
-        </li>
-        <li>
-          <a href="/admin">Users</a>
+          <MenuIcon onClick={onMenuClick} />
         </li>
       </ul>
       <ul className="anavigation">
         <li>
-          <button className="abutton" onClick={handleLogout}>
-            Logout
-          </button>
+          <PersonIcon />
         </li>
+        <li>{userLogged}</li>
       </ul>
     </div>
   );

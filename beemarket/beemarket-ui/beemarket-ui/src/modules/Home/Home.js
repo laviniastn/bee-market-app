@@ -2,7 +2,6 @@ import React from "react";
 import "./Home.css";
 import HomeCarousel from "./components/HomeCarousel";
 import HomeCards from "./components/HomeCards";
-import HomeCard from "./components/HomeCard";
 import HomeCardsSmall from "./components/HomeCardsSmall";
 import beeKeeper from "../../asserts/home/beeKeeper.jpg";
 import flowerBee from "../../asserts/home/flowerBee.jpg";

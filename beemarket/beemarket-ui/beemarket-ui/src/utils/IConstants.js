@@ -83,10 +83,20 @@ const contactCards = [
   // },
 ];
 
+const adminSidebar = [
+  "Profile",
+  "Users",
+  "Products",
+  "Orders",
+  "Reviews",
+  "Logout",
+];
+
 export {
   homeCard,
   homeCards,
   homeCardsSmall,
   homeCardsHoneyProcess,
   contactCards,
+  adminSidebar,
 };
