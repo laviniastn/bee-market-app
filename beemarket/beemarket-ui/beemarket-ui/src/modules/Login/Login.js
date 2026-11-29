@@ -37,7 +37,7 @@ const Login = () => {
     },
     validate,
     onSubmit: async (values) => {
-      alert(JSON.stringify(values, null, 2));
+      // alert(JSON.stringify(values, null, 2));
       await login(values).then((result) => {
         const userData = result.data;
         setUser(values);
@@ -65,9 +65,9 @@ const Login = () => {
     }
     window.location.reload();
   };
-  useEffect(() => {
-    console.log("Login user: " + user.userEmail);
-  }, [user]);
+  // useEffect(() => {
+  //   console.log("Login user: " + user.userEmail);
+  // }, [user]);
 
   return (
     <div className="login">

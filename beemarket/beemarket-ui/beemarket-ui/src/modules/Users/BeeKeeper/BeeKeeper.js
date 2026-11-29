@@ -1,10 +1,50 @@
 import React from "react";
-import BeeKeeperNavbar from "./../../Navbar/BeeKeeperNavbar/BeeKeeperNavbar.js";
+import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
+import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
+import { useState, useEffect } from "react";
+import { sellerSidebar } from "../../../utils/IConstants.js";
+import { useNavigate } from "react-router-dom";
+import {
+  logout,
+  isUserLoggedIn,
+  hasUserLoggedInSellerRole,
+} from "../../../services/AuthService";
+
 const BeeKeeper = () => {
+  const [entries, setEntries] = useState([]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [userLogged] = useState(isUserLoggedIn());
+  const navigate = useNavigate();
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const closeSidebar = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleLogout = () => {
+    if (userLogged === true) logout();
+    navigate("/login");
+    window.location.reload();
+  };
+
+  useEffect(() => {
+    if (hasUserLoggedInSellerRole) setEntries(sellerSidebar);
+    else setEntries([]);
+  }, []);
   return (
     <>
-      <BeeKeeperNavbar />
-      <main>BeeKeeper</main>
+      <UserNavbar onMenuClick={toggleSidebar} />
+      <main>
+        <BeeSidebar
+          entries={entries}
+          isOpen={isSidebarOpen}
+          onClose={closeSidebar}
+          handleLogout={handleLogout}
+        />
+      </main>
     </>
   );
 };

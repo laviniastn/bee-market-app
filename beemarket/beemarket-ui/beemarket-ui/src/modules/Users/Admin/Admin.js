@@ -1,6 +1,8 @@
 import React from "react";
-import AdminNavbar from "./../../Navbar/AdminNavbar/AdminNavbar.js";
+import "./Admin.css";
+import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
 import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
+import Table from "../../Table/Table.js";
 import { useState, useEffect } from "react";
 import { adminSidebar } from "../../../utils/IConstants.js";
 import { useNavigate } from "react-router-dom";
@@ -37,15 +39,16 @@ const Admin = () => {
 
   return (
     <>
-      <AdminNavbar onMenuClick={toggleSidebar} />
-      <main>
-        <BeeSidebar
-          entries={entries}
-          isOpen={isSidebarOpen}
-          onClose={closeSidebar}
-          handleLogout={handleLogout}
-        />
-      </main>
+      <UserNavbar onMenuClick={toggleSidebar} />
+      <BeeSidebar
+        entries={entries}
+        isOpen={isSidebarOpen}
+        onClose={closeSidebar}
+        handleLogout={handleLogout}
+      />
+      <div className="table-container">
+        <Table />
+      </div>
     </>
   );
 };

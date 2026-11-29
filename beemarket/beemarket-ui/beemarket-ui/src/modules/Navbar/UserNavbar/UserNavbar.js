@@ -1,7 +1,6 @@
 import React from "react";
-import "./AdminNavbar.css";
+import "./UserNavbar.css";
 import logo from "../../../../src/asserts/logo.png";
-import { useNavigate } from "react-router-dom";
 import { getLoggedInUserEmail } from "../../../services/AuthService";
 import MenuIcon from "@mui/icons-material/Menu";
 import PersonIcon from "@mui/icons-material/Person";

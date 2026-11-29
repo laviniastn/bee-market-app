@@ -88,7 +88,17 @@ const adminSidebar = [
   "Users",
   "Products",
   "Orders",
-  "Reviews",
+  "Rating",
+  "Logout",
+];
+
+const sellerSidebar = ["Profile", "Products", "Orders", "Reviews", "Logout"];
+
+const customerSidebar = [
+  "Profile",
+  "Products",
+  "ShoppingCart",
+  "Orders",
   "Logout",
 ];
 
@@ -99,4 +109,6 @@ export {
   homeCardsHoneyProcess,
   contactCards,
   adminSidebar,
+  sellerSidebar,
+  customerSidebar,
 };

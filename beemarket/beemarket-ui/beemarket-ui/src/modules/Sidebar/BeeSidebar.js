@@ -11,9 +11,11 @@ import ListItemText from "@mui/material/ListItemText";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import EmojiNatureIcon from "@mui/icons-material/EmojiNature";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import GradeIcon from "@mui/icons-material/Grade";
 import LogoutIcon from "@mui/icons-material/Logout";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import Link from "@mui/material/Link";
 
 export default function BeeSidebar({ entries, isOpen, onClose, handleLogout }) {
@@ -34,6 +36,12 @@ export default function BeeSidebar({ entries, isOpen, onClose, handleLogout }) {
         break;
       case "Reviews":
         icon = <GradeIcon />;
+        break;
+      case "Rating":
+        icon = <TrendingUpIcon />;
+        break;
+      case "ShoppingCart":
+        icon = <ShoppingCartIcon />;
         break;
       case "Logout":
         icon = <LogoutIcon onClick={handleLogout} />;
