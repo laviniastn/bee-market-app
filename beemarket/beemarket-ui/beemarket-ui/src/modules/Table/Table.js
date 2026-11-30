@@ -1,6 +1,5 @@
 import * as React from "react";
 import PropTypes from "prop-types";
-import { alpha } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -20,7 +19,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import SearchIcon from "@mui/icons-material/Search";
 import InputBase from "@mui/material/InputBase";
 import { visuallyHidden } from "@mui/utils";
-import { usersTitle, usersSearch } from "../../utils/IConstants";
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -108,6 +106,8 @@ function EnhancedTableToolbar({
   onDeleteUsers,
   searchTerm,
   onSearchChange,
+  title,
+  searchField,
 }) {
   return (
     <Toolbar
@@ -124,7 +124,7 @@ function EnhancedTableToolbar({
             {numSelected} selected
           </Typography>
 
-          <Tooltip title="Delete selected users">
+          <Tooltip title="Delete selected rows">
             <IconButton size="small" color="error" onClick={onDeleteUsers}>
               <DeleteIcon />
             </IconButton>
@@ -133,7 +133,7 @@ function EnhancedTableToolbar({
       ) : (
         <>
           <Typography sx={{ flex: "1 1 100%" }} variant="h6">
-            {usersTitle}
+            {title}
           </Typography>
 
           <Box
@@ -149,7 +149,7 @@ function EnhancedTableToolbar({
             <SearchIcon fontSize="small" sx={{ color: "gray" }} />
 
             <InputBase
-              placeholder={usersSearch.label}
+              placeholder={searchField.label}
               value={searchTerm}
               onChange={(event) => onSearchChange(event.target.value)}
               sx={{ ml: 1, fontSize: "10px", width: "100%" }}
@@ -165,7 +165,13 @@ EnhancedTableToolbar.propTypes = {
   numSelected: PropTypes.number.isRequired,
 };
 
-export default function EnhancedTable({ users = [], onDeleteUser, headCells }) {
+export default function EnhancedTable({
+  tableData = [],
+  onDeleteRow,
+  headCells,
+  title,
+  searchField,
+}) {
   const [order, setOrder] = React.useState("asc");
   const [orderBy, setOrderBy] = React.useState("firstName");
   const [selected, setSelected] = React.useState([]);
@@ -180,13 +186,13 @@ export default function EnhancedTable({ users = [], onDeleteUser, headCells }) {
   };
 
   const handleDeleteSelected = () => {
-    onDeleteUser(selected);
+    onDeleteRow(selected);
     setSelected([]);
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = users.map((n) => n.id);
+      const newSelected = tableData.map((n) => n.id);
       setSelected(newSelected);
       return;
     }
@@ -223,15 +229,15 @@ export default function EnhancedTable({ users = [], onDeleteUser, headCells }) {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - users.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - tableData.length) : 0;
 
   const filteredUsers = React.useMemo(() => {
-    const field = usersSearch.field;
+    const field = searchField.field;
 
-    return users.filter((user) =>
+    return tableData.filter((user) =>
       user[field]?.toLowerCase().includes(searchTerm.toLowerCase().trim()),
     );
-  }, [users, searchTerm]);
+  }, [tableData, searchTerm]);
 
   const visibleRows = React.useMemo(
     () =>
@@ -254,6 +260,8 @@ export default function EnhancedTable({ users = [], onDeleteUser, headCells }) {
           numSelected={selected.length}
           onDeleteUsers={handleDeleteSelected}
           searchTerm={searchTerm}
+          title={title}
+          searchField={searchField}
           onSearchChange={(value) => {
             setSearchTerm(value);
             setPage(0);

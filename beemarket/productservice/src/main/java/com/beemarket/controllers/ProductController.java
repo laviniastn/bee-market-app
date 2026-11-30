@@ -201,7 +201,7 @@ public class ProductController {
                 throw new InvalidParamException("id", null);
             }
             productService.deleteProductById(id.get());
-            return ResponseEntity.status(HttpStatus.OK).body("Product deleted successfully!");
+            return ResponseEntity.status(HttpStatus.OK).body(null);
         }catch (Exception ex){
             logger.error("ProductController.deleteProduct(): {}, "+ ex.getMessage());
             throw ex;

@@ -201,6 +201,68 @@ const usersSearch = {
   label: "Search by email...",
 };
 
+const headProductsCells = [
+  {
+    id: "id",
+    numeric: false,
+    disablePadding: true,
+    label: "ID",
+    width: "50px",
+  },
+  {
+    id: "name",
+    numeric: true,
+    disablePadding: false,
+    label: "Name",
+    width: "100px",
+  },
+  {
+    id: "price",
+    numeric: true,
+    disablePadding: false,
+    label: "Price",
+    width: "100px",
+  },
+  {
+    id: "brandName",
+    numeric: true,
+    disablePadding: false,
+    label: "BrandName",
+    width: "100px",
+  },
+  {
+    id: "origin",
+    numeric: true,
+    disablePadding: false,
+    label: "Origin",
+    width: "100px",
+  },
+  {
+    id: "category",
+    numeric: true,
+    disablePadding: false,
+    label: "Category",
+    width: "100px",
+  },
+];
+
+const formatProducts = (products) => {
+  return products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    brandName: product.brandName,
+    origin: product.origin,
+    category: product.category?.name || "",
+  }));
+};
+
+const productsTitle = "Products";
+
+const productsSearch = {
+  field: "name",
+  label: "Search by name...",
+};
 export {
   homeCard,
   homeCards,
@@ -215,4 +277,8 @@ export {
   usersTitle,
   formatUsers,
   usersSearch,
+  headProductsCells,
+  formatProducts,
+  productsTitle,
+  productsSearch,
 };

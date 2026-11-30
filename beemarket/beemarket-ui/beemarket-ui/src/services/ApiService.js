@@ -1,6 +1,7 @@
 import axios from "axios";
 
 const BASE_URL = `http://localhost:8085`;
+const PRODUCTS_BASE_URL = `http://localhost:8086`;
 
 function login(user) {
   return axios.post(`${BASE_URL}/userservice/auth/login`, user);
@@ -22,4 +23,22 @@ function deleteUserById(id) {
   return axios.delete(`${BASE_URL}/userservice/users/delete?id=` + id);
 }
 
-export { login, createUser, findUserByEmail, getAllUsers, deleteUserById };
+function getAllProducts() {
+  return axios.get(`${PRODUCTS_BASE_URL}/productservice/products/all`);
+}
+
+function deleteProductById(id) {
+  return axios.delete(
+    `${PRODUCTS_BASE_URL}/productservice/products/delete?id=` + id,
+  );
+}
+
+export {
+  login,
+  createUser,
+  findUserByEmail,
+  getAllUsers,
+  deleteUserById,
+  getAllProducts,
+  deleteProductById,
+};

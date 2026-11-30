@@ -18,7 +18,13 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import Link from "@mui/material/Link";
 
-export default function BeeSidebar({ entries, isOpen, onClose, handleLogout }) {
+export default function BeeSidebar({
+  entries,
+  isOpen,
+  onClose,
+  handleLogout,
+  setSide,
+}) {
   const getIcon = (text) => {
     let icon = null;
     switch (text) {
@@ -44,13 +50,32 @@ export default function BeeSidebar({ entries, isOpen, onClose, handleLogout }) {
         icon = <ShoppingCartIcon />;
         break;
       case "Logout":
-        icon = <LogoutIcon onClick={handleLogout} />;
+        icon = <LogoutIcon />;
         break;
       default:
         icon = <div>"Not found!"</div>;
     }
 
     return icon;
+  };
+
+  const handleMenuClick = (text) => {
+    switch (text) {
+      case "Users":
+        setSide("users");
+        break;
+      case "Products":
+        setSide("products");
+        break;
+      case "Orders":
+        setSide("orders");
+        break;
+      case "Logout":
+        handleLogout();
+        break;
+      default:
+        break;
+    }
   };
 
   const DrawerList = (
@@ -80,20 +105,9 @@ export default function BeeSidebar({ entries, isOpen, onClose, handleLogout }) {
       <List>
         {[...entries].slice(1).map((text, index) => (
           <ListItem key={text} disablePadding>
-            <ListItemButton>
+            <ListItemButton onClick={() => handleMenuClick(text)}>
               <ListItemIcon>{getIcon(text)}</ListItemIcon>
-              <ListItemText
-                primary={text}
-                slotProps={{
-                  primary: {
-                    sx: {
-                      fontSize: "0.7rem",
-                      fontWeight: 200,
-                      color: "#efcc00",
-                    },
-                  },
-                }}
-              />
+              <ListItemText primary={text} />
             </ListItemButton>
           </ListItem>
         ))}
