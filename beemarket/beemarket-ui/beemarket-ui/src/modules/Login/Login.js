@@ -65,9 +65,6 @@ const Login = () => {
     }
     window.location.reload();
   };
-  // useEffect(() => {
-  //   console.log("Login user: " + user.userEmail);
-  // }, [user]);
 
   return (
     <div className="login">

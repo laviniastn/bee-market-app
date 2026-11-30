@@ -17,35 +17,10 @@ import Checkbox from "@mui/material/Checkbox";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import DeleteIcon from "@mui/icons-material/Delete";
-import FilterListIcon from "@mui/icons-material/FilterList";
+import SearchIcon from "@mui/icons-material/Search";
+import InputBase from "@mui/material/InputBase";
 import { visuallyHidden } from "@mui/utils";
-
-function createData(id, name, calories, fat, carbs, protein) {
-  return {
-    id,
-    name,
-    calories,
-    fat,
-    carbs,
-    protein,
-  };
-}
-
-const rows = [
-  createData(1, "Cupcake", 305, 3.7, 67, 4.3),
-  createData(2, "Donut", 452, 25.0, 51, 4.9),
-  createData(3, "Eclair", 262, 16.0, 24, 6.0),
-  createData(4, "Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData(5, "Gingerbread", 356, 16.0, 49, 3.9),
-  createData(6, "Honeycomb", 408, 3.2, 87, 6.5),
-  createData(7, "Ice cream sandwich", 237, 9.0, 37, 4.3),
-  createData(8, "Jelly Bean", 375, 0.0, 94, 0.0),
-  createData(9, "KitKat", 518, 26.0, 65, 7.0),
-  createData(10, "Lollipop", 392, 0.2, 98, 0.0),
-  createData(11, "Marshmallow", 318, 0, 81, 2.0),
-  createData(12, "Nougat", 360, 19.0, 9, 37.0),
-  createData(13, "Oreo", 437, 18.0, 63, 4.0),
-];
+import { usersTitle, usersSearch } from "../../utils/IConstants";
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -63,39 +38,6 @@ function getComparator(order, orderBy) {
     : (a, b) => -descendingComparator(a, b, orderBy);
 }
 
-const headCells = [
-  {
-    id: "name",
-    numeric: false,
-    disablePadding: true,
-    label: "Dessert (100g serving)",
-  },
-  {
-    id: "calories",
-    numeric: true,
-    disablePadding: false,
-    label: "Calories",
-  },
-  {
-    id: "fat",
-    numeric: true,
-    disablePadding: false,
-    label: "Fat (g)",
-  },
-  {
-    id: "carbs",
-    numeric: true,
-    disablePadding: false,
-    label: "Carbs (g)",
-  },
-  {
-    id: "protein",
-    numeric: true,
-    disablePadding: false,
-    label: "Protein (g)",
-  },
-];
-
 function EnhancedTableHead(props) {
   const {
     onSelectAllClick,
@@ -104,6 +46,7 @@ function EnhancedTableHead(props) {
     numSelected,
     rowCount,
     onRequestSort,
+    headCells,
   } = props;
   const createSortHandler = (property) => (event) => {
     onRequestSort(event, property);
@@ -114,6 +57,7 @@ function EnhancedTableHead(props) {
       <TableRow>
         <TableCell padding="checkbox">
           <Checkbox
+            size="small"
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
             checked={rowCount > 0 && numSelected === rowCount}
@@ -126,9 +70,10 @@ function EnhancedTableHead(props) {
         {headCells.map((headCell) => (
           <TableCell
             key={headCell.id}
-            align={headCell.numeric ? "right" : "left"}
+            align="left"
             padding={headCell.disablePadding ? "none" : "normal"}
             sortDirection={orderBy === headCell.id ? order : false}
+            sx={{ textAlign: "left" }}
           >
             <TableSortLabel
               active={orderBy === headCell.id}
@@ -158,57 +103,59 @@ EnhancedTableHead.propTypes = {
   rowCount: PropTypes.number.isRequired,
 };
 
-function EnhancedTableToolbar(props) {
-  const { numSelected } = props;
+function EnhancedTableToolbar({
+  numSelected,
+  onDeleteUsers,
+  searchTerm,
+  onSearchChange,
+}) {
   return (
     <Toolbar
-      sx={[
-        {
-          pl: { sm: 1 },
-          pr: { xs: 1, sm: 1 },
-        },
-        numSelected > 0 && {
-          bgcolor: (theme) =>
-            alpha(
-              theme.palette.primary.main,
-              theme.palette.action.activatedOpacity,
-            ),
-        },
-      ]}
+      sx={{
+        minHeight: "50px !important",
+        padding: "0 12px",
+        display: "flex",
+        gap: 2,
+      }}
     >
       {numSelected > 0 ? (
-        <Typography
-          variant="subtitle1"
-          component="div"
-          sx={{
-            color: "inherit",
-            flex: "1 1 100%",
-          }}
-        >
-          {numSelected} selected
-        </Typography>
+        <>
+          <Typography sx={{ flex: "1 1 100%" }}>
+            {numSelected} selected
+          </Typography>
+
+          <Tooltip title="Delete selected users">
+            <IconButton size="small" color="error" onClick={onDeleteUsers}>
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </>
       ) : (
-        <Typography
-          sx={{ flex: "1 1 80%" }}
-          variant="h6"
-          id="tableTitle"
-          component="div"
-        >
-          Nutrition
-        </Typography>
-      )}
-      {numSelected > 0 ? (
-        <Tooltip title="Delete">
-          <IconButton>
-            <DeleteIcon />
-          </IconButton>
-        </Tooltip>
-      ) : (
-        <Tooltip title="Filter list">
-          <IconButton>
-            <FilterListIcon />
-          </IconButton>
-        </Tooltip>
+        <>
+          <Typography sx={{ flex: "1 1 100%" }} variant="h6">
+            {usersTitle}
+          </Typography>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              border: "1px solid #ddd",
+              borderRadius: "6px",
+              padding: "2px 4px",
+              minWidth: "140px",
+            }}
+          >
+            <SearchIcon fontSize="small" sx={{ color: "gray" }} />
+
+            <InputBase
+              placeholder={usersSearch.label}
+              value={searchTerm}
+              onChange={(event) => onSearchChange(event.target.value)}
+              sx={{ ml: 1, fontSize: "10px", width: "100%" }}
+            />
+          </Box>
+        </>
       )}
     </Toolbar>
   );
@@ -218,12 +165,13 @@ EnhancedTableToolbar.propTypes = {
   numSelected: PropTypes.number.isRequired,
 };
 
-export default function EnhancedTable() {
+export default function EnhancedTable({ users = [], onDeleteUser, headCells }) {
   const [order, setOrder] = React.useState("asc");
-  const [orderBy, setOrderBy] = React.useState("calories");
+  const [orderBy, setOrderBy] = React.useState("firstName");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [searchTerm, setSearchTerm] = React.useState("");
 
   const handleRequestSort = (event, property) => {
     const isAsc = orderBy === property && order === "asc";
@@ -231,9 +179,14 @@ export default function EnhancedTable() {
     setOrderBy(property);
   };
 
+  const handleDeleteSelected = () => {
+    onDeleteUser(selected);
+    setSelected([]);
+  };
+
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n.id);
+      const newSelected = users.map((n) => n.id);
       setSelected(newSelected);
       return;
     }
@@ -270,25 +223,56 @@ export default function EnhancedTable() {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - users.length) : 0;
+
+  const filteredUsers = React.useMemo(() => {
+    const field = usersSearch.field;
+
+    return users.filter((user) =>
+      user[field]?.toLowerCase().includes(searchTerm.toLowerCase().trim()),
+    );
+  }, [users, searchTerm]);
 
   const visibleRows = React.useMemo(
     () =>
-      [...rows]
+      [...filteredUsers]
         .sort(getComparator(order, orderBy))
         .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [order, orderBy, page, rowsPerPage],
+    [filteredUsers, order, orderBy, page, rowsPerPage],
   );
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Paper sx={{ width: "100%", mb: 1 }}>
-        <EnhancedTableToolbar numSelected={selected.length} />
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "1000px",
+        margin: "20px auto",
+      }}
+    >
+      <Paper sx={{ width: "100%", mb: 2 }}>
+        <EnhancedTableToolbar
+          numSelected={selected.length}
+          onDeleteUsers={handleDeleteSelected}
+          searchTerm={searchTerm}
+          onSearchChange={(value) => {
+            setSearchTerm(value);
+            setPage(0);
+          }}
+        />
         <TableContainer>
           <Table
-            sx={{ minWidth: 450 }}
-            aria-labelledby="tableTitle"
-            size={"small"}
+            sx={{
+              minWidth: 300,
+              "& .MuiTableCell-root": {
+                padding: "6px 12px",
+                fontSize: "10px",
+              },
+              "& .MuiTableHead-root .MuiTableCell-root": {
+                fontWeight: 600,
+                fontSize: "10px",
+              },
+            }}
+            size="small"
           >
             <EnhancedTableHead
               numSelected={selected.length}
@@ -296,7 +280,8 @@ export default function EnhancedTable() {
               orderBy={orderBy}
               onSelectAllClick={handleSelectAllClick}
               onRequestSort={handleRequestSort}
-              rowCount={rows.length}
+              rowCount={filteredUsers.length}
+              headCells={headCells}
             />
             <TableBody>
               {visibleRows.map((row, index) => {
@@ -314,8 +299,12 @@ export default function EnhancedTable() {
                     selected={isItemSelected}
                     sx={{ cursor: "pointer" }}
                   >
-                    <TableCell padding="checkbox">
+                    <TableCell
+                      padding="checkbox"
+                      sx={{ minWidth: headCells.width }}
+                    >
                       <Checkbox
+                        size="small"
                         color="primary"
                         checked={isItemSelected}
                         slotProps={{
@@ -323,18 +312,16 @@ export default function EnhancedTable() {
                         }}
                       />
                     </TableCell>
-                    <TableCell
-                      component="th"
-                      id={labelId}
-                      scope="row"
-                      padding="none"
-                    >
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.calories}</TableCell>
-                    <TableCell align="right">{row.fat}</TableCell>
-                    <TableCell align="right">{row.carbs}</TableCell>
-                    <TableCell align="right">{row.protein}</TableCell>
+
+                    {headCells.map((column) => (
+                      <TableCell
+                        key={column.id}
+                        align="left"
+                        sx={{ minWidth: column.minWidth }}
+                      >
+                        {row[column.id]}
+                      </TableCell>
+                    ))}
                   </TableRow>
                 );
               })}
@@ -344,7 +331,7 @@ export default function EnhancedTable() {
                     height: 3 * emptyRows,
                   }}
                 >
-                  <TableCell colSpan={4} />
+                  <TableCell colSpan={10} />
                 </TableRow>
               )}
             </TableBody>
@@ -353,11 +340,53 @@ export default function EnhancedTable() {
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
-          count={rows.length}
+          count={filteredUsers.length}
           rowsPerPage={rowsPerPage}
           page={page}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
+          slotProps={{
+            select: {
+              MenuProps: {
+                slotProps: {
+                  paper: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        fontSize: "10px",
+                        minHeight: "25px",
+                        padding: "2px 10px",
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          }}
+          sx={{
+            "& .MuiTablePagination-toolbar": {
+              minHeight: "36px",
+              fontSize: "11px",
+              padding: "0 8px",
+            },
+            "& .MuiTablePagination-selectLabel, & .MuiTablePagination-displayedRows":
+              {
+                fontSize: "10px",
+                margin: 0,
+              },
+            "& .MuiTablePagination-select": {
+              fontSize: "10px",
+            },
+            "& .MuiTablePagination-input": {
+              fontSize: "10px",
+              marginRight: "8px",
+            },
+            "& .MuiTablePagination-actions button": {
+              padding: "3px",
+            },
+            "& .MuiSvgIcon-root": {
+              fontSize: "16px",
+            },
+          }}
         />
       </Paper>
     </Box>

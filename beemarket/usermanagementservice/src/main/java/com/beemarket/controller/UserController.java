@@ -201,7 +201,7 @@ public class UserController {
             throw new InvalidParamException("id", null);
         }
         userService.deleteUserById(id.get());
-        return ResponseEntity.status(HttpStatus.OK).body("User deleted successfully!");
+        return ResponseEntity.status(HttpStatus.OK).body(null);
         }catch (Exception ex){
             logger.error("UserController.deleteUser(): {}, "+ ex.getMessage());
             throw ex;

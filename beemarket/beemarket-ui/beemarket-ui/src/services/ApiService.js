@@ -15,11 +15,11 @@ function findUserByEmail(email) {
 }
 
 function getAllUsers() {
-  return axios.get(`${BASE_URL}/userservice/users`);
+  return axios.get(`${BASE_URL}/userservice/users/all`);
 }
 
 function deleteUserById(id) {
-  return axios.delete(`${BASE_URL}/userservice/users/delete/` + id);
+  return axios.delete(`${BASE_URL}/userservice/users/delete?id=` + id);
 }
 
 export { login, createUser, findUserByEmail, getAllUsers, deleteUserById };

@@ -22,21 +22,23 @@ public class UserManagementServiceApplication {
    @Bean
    CommandLineRunner run(UserService userService, RoleService roleService) {
        return args -> {
+           Role customerRole =
+                   roleService.createRole(new Role(Role.ROLE_CUSTOMER));
 
-           Set<Role> roles1 = new HashSet<>();
-           roles1.add(new Role(Role.ROLE_CUSTOMER));
+           Role beekeeperRole =
+                   roleService.createRole(new Role(Role.ROLE_BEEKEEPER));
 
-           Set<Role> roles2 = new HashSet<>();
-           roles2.add(new Role(Role.ROLE_BEEKEEPER));
+           Role adminRole =
+                   roleService.createRole(new Role(Role.ROLE_ADMIN));
 
-           Set<Role> roles3 = new HashSet<>();
-           roles3.add(new Role(Role.ROLE_ADMIN));
 
            String passwordEncode = PasswordHash.hashPassword("12345");
 
-           userService.createRegistration(new RegistrationDTO("Ana","Pop","customer@gmail.com" , passwordEncode), roles1);
-           userService.createRegistration(new RegistrationDTO("Lavinia","Stan","beekeeper@gmail.com", passwordEncode), roles2);
-           userService.createRegistration(new RegistrationDTO("Sara","Stan","admin@gmail.com", passwordEncode), roles3);
+           userService.createRegistration(new RegistrationDTO("Ana","Pop","customer@gmail.com" , passwordEncode), Set.of(customerRole));
+           userService.createRegistration(new RegistrationDTO("Lavinia","Scurtu","beekeeper@gmail.com", passwordEncode), Set.of(beekeeperRole));
+           userService.createRegistration(new RegistrationDTO("Sara","Stan","admin@gmail.com", passwordEncode), Set.of(adminRole));
+           userService.createRegistration(new RegistrationDTO("Lidia","Stan","admin1@gmail.com", passwordEncode), Set.of(adminRole));
+           userService.createRegistration(new RegistrationDTO("Miriam","Stan","admin2@gmail.com", passwordEncode), Set.of(adminRole));
 
        };
    }

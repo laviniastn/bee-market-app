@@ -36,3 +36,123 @@ DEBUG http-nio-8085-exec-1 com.beemarket.controller.AuthController -AuthControll
 DEBUG http-nio-8085-exec-4 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
 DEBUG http-nio-8085-exec-5 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
 DEBUG http-nio-8085-exec-9 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getUserById(): {}
+ERROR http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getUserById(): {}, Invalid Parameters: id
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.AuthController -AuthController.loginUser(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-10 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-9 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-4 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-7 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-3 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-8 com.beemarket.controller.UserController -UserController.deleteUser(): {}
+DEBUG http-nio-8085-exec-1 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-2 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-6 com.beemarket.controller.UserController -UserController.getAllUsers(): {}
+DEBUG http-nio-8085-exec-5 com.beemarket.controller.UserController -UserController.getAllUsers(): {}

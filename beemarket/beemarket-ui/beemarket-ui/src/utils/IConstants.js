@@ -102,6 +102,105 @@ const customerSidebar = [
   "Logout",
 ];
 
+const usersTableData = [
+  { id: 1, name: "Cupcake", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 2, name: "Cupcake1", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 3, name: "Cupcake2", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 4, name: "Cupcake3", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 5, name: "Cupcake4", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 6, name: "Cupcake5", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 7, name: "Cupcake5", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 8, name: "Cupcake7", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  { id: 9, name: "Cupcake8", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+  {
+    id: 10,
+    name: "Cupcake9",
+    calories: 305,
+    fat: 3.7,
+    carbs: 67,
+    protein: 4.3,
+  },
+  {
+    id: 11,
+    name: "Cupcake10",
+    calories: 305,
+    fat: 3.7,
+    carbs: 67,
+    protein: 4.3,
+  },
+  {
+    id: 12,
+    name: "Cupcake11",
+    calories: 305,
+    fat: 3.7,
+    carbs: 67,
+    protein: 4.3,
+  },
+  {
+    id: 13,
+    name: "Cupcake12",
+    calories: 305,
+    fat: 3.7,
+    carbs: 67,
+    protein: 4.3,
+  },
+];
+
+const headUsersCells = [
+  {
+    id: "id",
+    numeric: false,
+    disablePadding: true,
+    label: "ID",
+    width: "50px",
+  },
+  {
+    id: "firstName",
+    numeric: true,
+    disablePadding: false,
+    label: "First Name",
+    width: "100px",
+  },
+  {
+    id: "lastName",
+    numeric: true,
+    disablePadding: false,
+    label: "Last Name",
+    width: "100px",
+  },
+  {
+    id: "userEmail",
+    numeric: true,
+    disablePadding: false,
+    label: "Email",
+    width: "150px",
+  },
+  {
+    id: "roleName",
+    numeric: true,
+    disablePadding: false,
+    label: "Role",
+    width: "150px",
+  },
+];
+
+const usersTitle = "Users";
+
+const formatUsers = (users) => {
+  return users.map((user) => ({
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    userEmail: user.userEmail,
+    roleName: user.roles?.[0]?.roleName || "",
+  }));
+};
+
+const usersSearch = {
+  field: "userEmail",
+  label: "Search by email...",
+};
+
 export {
   homeCard,
   homeCards,
@@ -111,4 +210,9 @@ export {
   adminSidebar,
   sellerSidebar,
   customerSidebar,
+  usersTableData,
+  headUsersCells,
+  usersTitle,
+  formatUsers,
+  usersSearch,
 };
