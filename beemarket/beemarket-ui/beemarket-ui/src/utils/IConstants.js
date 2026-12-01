@@ -196,6 +196,17 @@ const formatUsers = (users) => {
   }));
 };
 
+const formatUserData = (data) => {
+  console.log(data);
+  return {
+    id: data.id,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    userEmail: data.userEmail,
+    roleName: data.roles?.[0]?.roleName || "",
+  };
+};
+
 const usersSearch = {
   field: "userEmail",
   label: "Search by email...",
@@ -281,4 +292,5 @@ export {
   formatProducts,
   productsTitle,
   productsSearch,
+  formatUserData,
 };

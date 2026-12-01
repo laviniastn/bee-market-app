@@ -12,7 +12,7 @@ function createUser(user) {
 }
 
 function findUserByEmail(email) {
-  return axios.get(`${BASE_URL}/userservice/users/email=` + email);
+  return axios.get(`${BASE_URL}/userservice/users/find?email=` + email);
 }
 
 function getAllUsers() {

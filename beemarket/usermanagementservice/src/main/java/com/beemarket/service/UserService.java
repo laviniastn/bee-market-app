@@ -46,6 +46,16 @@ public class UserService implements UserServiceInterface {
         }
         return userOptional.get();
     }
+
+    public User findByUserEmail(String userEmail) throws DataNotFoundException {
+
+        Optional<User> userOptional = userRepository.findByUserEmail(userEmail);
+
+        if (!userOptional.isPresent()) {
+            throw new DataNotFoundException( "Email is not correct! ");
+        }
+        return userOptional.get();
+    }
     @Override
     public User findById(Integer id) throws DataNotFoundException {
         Optional<User> userOptional = userRepository.findById(id);
@@ -55,6 +65,7 @@ public class UserService implements UserServiceInterface {
         }
         return userOptional.get();
     }
+
 
     public void deleteUserById(Integer id) throws DataNotFoundException {
         Optional<User> userOptional = userRepository.findById(id);

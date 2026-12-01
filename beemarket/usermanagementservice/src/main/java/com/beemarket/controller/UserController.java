@@ -141,6 +141,42 @@ public class UserController {
     }
 
     /**
+     * READ: Get user by email
+     * @param email
+     * @return
+     */
+    @GetMapping(value = "/find")
+    @Operation(
+            summary="Get user by email", // heading for the API METHOD
+            description = "This  API is used to get user by id"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Ok",
+                    content = { @Content(mediaType = "application/json" )}),
+            @ApiResponse(responseCode = "400", description = "Bad request",
+                    content = { @Content(mediaType = "application/json")}),
+            @ApiResponse(responseCode = "401", description = "Not authorized",
+                    content = @Content),
+            @ApiResponse(responseCode = "403", description = "Forbidden",
+                    content = { @Content(mediaType = "application/json")}),
+            @ApiResponse(responseCode = "404", description = "Not found",
+                    content = { @Content(mediaType = "application/json")})
+    })
+    public ResponseEntity<User> getUserByEmail(@RequestParam(name="email",required = true) Optional<String> email) throws DataNotFoundException {
+        logger.debug("UserController.getUserByEmail(): {}");
+        try {
+
+            if (!email.isPresent()) {
+                throw new InvalidParamException("email", null);
+            }
+            return ResponseEntity.status(HttpStatus.OK).body(userService.findByUserEmail(email.get()));
+        }catch (Exception ex){
+            logger.error("UserController.getUserByEmail(): {}, "+ ex.getMessage());
+            throw ex;
+        }
+    }
+
+    /**
      * UPDATE user
      * @param updatedUser
      * @return

@@ -64,6 +64,9 @@ export default function BeeSidebar({
       case "Users":
         setSide("users");
         break;
+      case "Profile":
+        setSide("profile");
+        break;
       case "Products":
         setSide("products");
         break;
@@ -107,7 +110,18 @@ export default function BeeSidebar({
           <ListItem key={text} disablePadding>
             <ListItemButton onClick={() => handleMenuClick(text)}>
               <ListItemIcon>{getIcon(text)}</ListItemIcon>
-              <ListItemText primary={text} />
+              <ListItemText
+                primary={text}
+                slotProps={{
+                  primary: {
+                    sx: {
+                      fontSize: "0.7rem",
+                      fontWeight: 200,
+                      color: "#efcc00",
+                    },
+                  },
+                }}
+              />
             </ListItemButton>
           </ListItem>
         ))}

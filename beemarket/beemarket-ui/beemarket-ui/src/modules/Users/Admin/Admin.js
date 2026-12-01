@@ -4,6 +4,7 @@ import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
 import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
 import UsersTable from "./UsersTable/UsersTable.js";
 import ProductsTable from "./ProductsTable/ProductsTable.js";
+import AdminProfile from "./AdminProfile/AdminProfile.js";
 import { useState, useEffect } from "react";
 import { adminSidebar } from "../../../utils/IConstants.js";
 import { useNavigate } from "react-router-dom";
@@ -16,7 +17,7 @@ import {
 const Admin = () => {
   const [entries, setEntries] = useState([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [side, setSide] = useState("users");
+  const [side, setSide] = useState("profile");
   const [userLogged] = useState(isUserLoggedIn());
   const navigate = useNavigate();
 
@@ -52,6 +53,7 @@ const Admin = () => {
         handleLogout={handleLogout}
         setSide={setSide}
       />
+      {side === "profile" && <AdminProfile />}
       {side === "users" && (
         <div className="table-container">
           <UsersTable />

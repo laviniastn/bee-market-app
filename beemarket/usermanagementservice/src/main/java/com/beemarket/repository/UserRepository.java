@@ -17,4 +17,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     @Query(value = "SELECT u.* FROM users u WHERE u.user_email= :email and u.user_password= :password", nativeQuery = true)
     Optional<User> findByUserEmailAndUserPassword(@Param("email") String userEmail, @Param("password") String userPassword);
 
+    @Query(value = "SELECT u.* FROM users u WHERE u.user_email= :email", nativeQuery = true)
+    Optional<User> findByUserEmail(@Param("email") String userEmail);
+
 }
