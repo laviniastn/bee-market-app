@@ -33,13 +33,13 @@ const AdminProfile = () => {
 
   return (
     <>
-      <div className="home-box">
-        <div className="box1">
+      <div className="admin-box">
+        <div className="admin-box1">
           <center>
             <ProfileCard user={user} />
           </center>
         </div>
-        <div className="box2">
+        <div className="admin-box2">
           <center>
             <ProfileDetailsCard user={user} />
           </center>
