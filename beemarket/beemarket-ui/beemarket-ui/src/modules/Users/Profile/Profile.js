@@ -1,13 +1,13 @@
 import React from "react";
-import "./AdminProfile.css";
-import ProfileCard from "../components/ProfileCard";
-import ProfileDetailsCard from "../components/ProfileDetailsCard";
-import { findUserByEmail } from "../../../../services/ApiService";
-import { getLoggedInUserEmail } from "../../../../services/AuthService";
+import "./Profile.css";
+import ProfileCard from "../../Users/Admin/components/ProfileCard";
+import ProfileDetailsCard from "../../Users/Admin/components/ProfileDetailsCard";
+import { findUserByEmail } from "../../../services/ApiService";
+import { getLoggedInUserEmail } from "../../../services/AuthService";
 import { useState, useEffect } from "react";
-import { formatUserData } from "../../../../utils/IConstants";
+import { formatUserData } from "../../../utils/IConstants";
 
-const AdminProfile = () => {
+const Profile = () => {
   const [user, setUser] = useState([]);
 
   const getUser = async () => {
@@ -49,4 +49,4 @@ const AdminProfile = () => {
   );
 };
 
-export default AdminProfile;
+export default Profile;

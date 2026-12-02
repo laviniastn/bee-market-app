@@ -4,7 +4,7 @@ import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
 import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
 import UsersTable from "./UsersTable/UsersTable.js";
 import ProductsTable from "./ProductsTable/ProductsTable.js";
-import AdminProfile from "./AdminProfile/AdminProfile.js";
+import Profile from "../../Users/Profile/Profile.js";
 import { useState, useEffect } from "react";
 import { adminSidebar } from "../../../utils/IConstants.js";
 import { useNavigate } from "react-router-dom";
@@ -52,8 +52,9 @@ const Admin = () => {
         onClose={closeSidebar}
         handleLogout={handleLogout}
         setSide={setSide}
+        toPath={"/admin"}
       />
-      {side === "profile" && <AdminProfile />}
+      {side === "profile" && <Profile />}
       {side === "users" && (
         <div className="table-container">
           <UsersTable />

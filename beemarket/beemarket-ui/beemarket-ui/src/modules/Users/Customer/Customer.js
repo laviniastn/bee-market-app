@@ -44,6 +44,7 @@ const Customer = () => {
           isOpen={isSidebarOpen}
           onClose={closeSidebar}
           handleLogout={handleLogout}
+          toPath={"/customer"}
         />
       </main>
     </>

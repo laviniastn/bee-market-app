@@ -55,3 +55,7 @@ DEBUG http-nio-8086-exec-5 com.beemarket.controllers.ProductController -ProductC
 DEBUG http-nio-8086-exec-6 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
 DEBUG http-nio-8086-exec-9 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
 DEBUG http-nio-8086-exec-10 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-3 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-4 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-1 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}
+DEBUG http-nio-8086-exec-2 com.beemarket.controllers.ProductController -ProductController.getAllProducts(): {}

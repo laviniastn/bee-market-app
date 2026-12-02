@@ -24,6 +24,7 @@ export default function BeeSidebar({
   onClose,
   handleLogout,
   setSide,
+  toPath,
 }) {
   const getIcon = (text) => {
     let icon = null;
@@ -86,7 +87,7 @@ export default function BeeSidebar({
       <List>
         {[[...entries][0]].map((text, index) => (
           <ListItem key={text} disablePadding>
-            <ListItemButton component={Link} to="/admin">
+            <ListItemButton component={Link} to={toPath}>
               <ListItemIcon>{getIcon(text)}</ListItemIcon>
               <ListItemText
                 primary={text}
