@@ -1,3 +1,5 @@
+import logo from "../asserts/home/honey3.jpg";
+
 const homeCards = [
   {
     id: 1,
@@ -268,6 +270,22 @@ const formatProducts = (products) => {
   }));
 };
 
+const formatProductsList = (products) => {
+  return products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    category: product.category?.name || "",
+    description: product.description,
+    price: product.price,
+    stockQuantity: product.stockQuantity,
+    weightInGrams: product.weightInGrams,
+    origin: product.origin,
+    brandName: product.brandName,
+    active: product.active,
+    image: product.imagePath,
+  }));
+};
+
 const productsTitle = "Products";
 
 const productsSearch = {
@@ -293,4 +311,5 @@ export {
   productsTitle,
   productsSearch,
   formatUserData,
+  formatProductsList,
 };

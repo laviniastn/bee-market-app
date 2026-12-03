@@ -40,6 +40,9 @@ public class Product {
 
     private boolean active;
 
+    private String imagePath;
+
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -50,7 +53,7 @@ public class Product {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    public Product(String name, String description, BigDecimal price, Integer stockQuantity, String origin, String brandName, Integer weightInGrams, boolean active, LocalDateTime createdAt, LocalDateTime updatedAt, Integer beekeeperId, Category category) {
+    public Product(String name, String description, BigDecimal price, Integer stockQuantity, String origin, String brandName,String imagePath, Integer weightInGrams, boolean active, LocalDateTime createdAt, LocalDateTime updatedAt, Integer beekeeperId, Category category) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -59,6 +62,7 @@ public class Product {
         this.brandName = brandName;
         this.weightInGrams = weightInGrams;
         this.active = active;
+        this.imagePath=imagePath;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.beekeeperId = beekeeperId;

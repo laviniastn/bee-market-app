@@ -4,8 +4,6 @@
   width: 100%;
   padding: 15px;
   background: #fff;
-  border: 1px solid #e3e3e3;
-  border-radius: 10px;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
@@ -32,7 +30,7 @@
 .add-product-button.MuiButton-root {
   background: #efcc00;
   color: #fff;
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 2px 6px;
   font-size: 10px;
   font-weight: 500;
@@ -98,7 +96,8 @@
 .products-search
   .MuiOutlinedInput-root.Mui-focused
   .MuiOutlinedInput-notchedOutline {
-  border-color: #e85a00;
+  border-color: #efcc00;
+  border-width: 1.5px;
 }
 
 /* INVENTORY */
@@ -185,18 +184,19 @@
 /* STATUS */
 
 .product-chip.MuiChip-root {
-  height: 12px;
   border-radius: 10px;
   font-size: 10px;
   font-weight: 500;
 }
 
 .active-chip.MuiChip-root {
+  height: 15px;
   background: #d9f3e4;
   color: #13834b;
 }
 
 .inactive-chip.MuiChip-root {
+  height: 15px;
   background: #eee;
   color: #666;
 }
@@ -383,70 +383,70 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 10px !important;
+  padding-bottom: 5px !important;
 }
 
 .details-image-container {
   display: flex;
   justify-content: center;
-  padding: 15px 0;
+  padding: 5px 0;
 }
 
 .details-product-image.MuiAvatar-root {
-  width: 170px;
-  height: 170px;
-  border-radius: 14px;
+  width: 80px;
+  height: 80px;
+  border-radius: 5px;
   background: #f7f3eb;
 }
 
 .details-product-name.MuiTypography-root {
-  font-size: 24px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   color: #222;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .details-status {
   display: flex;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .details-section-title.MuiTypography-root {
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 5px;
   color: #222;
 }
 
 .details-description.MuiTypography-root {
   color: #777;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 10px;
+  line-height: 0.6;
 }
 
 .details-information {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 5px;
 }
 
 .details-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 5px;
 }
 
 .details-row .MuiTypography-root:first-child {
   color: #777;
-  font-size: 15px;
+  font-size: 10px;
 }
 
 .details-row .MuiTypography-root:last-child {
   color: #222;
-  font-size: 15px;
+  font-size: 10px;
   font-weight: 600;
   text-align: right;
 }
@@ -455,8 +455,15 @@
   background: #e85a00;
   color: white;
   text-transform: none;
-  border-radius: 20px;
-  padding: 9px 25px;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+  margin-left: auto;
+  height: 22px;
 }
 
 .details-close-button.MuiButton-root:hover {

@@ -31,7 +31,7 @@ public class ProductService implements ProductServiceInterface {
     }
 
     public Product createProductRecord(ProductDTO request, Category category) throws NoSuchAlgorithmException {
-        Product product = new Product(request.name(), request.description(), request.price(), request.stockQuantity(), request.origin(), request.brandName(), request.weightInGrams(), request.active(), request.createdAt(),
+        Product product = new Product(request.name(), request.description(), request.price(), request.stockQuantity(), request.origin(), request.brandName(), request.imagePath(), request.weightInGrams(), request.active(), request.createdAt(),
                 request.updatedAt(), request.beekeeperId(), category);
         createProduct(product);
         return product;

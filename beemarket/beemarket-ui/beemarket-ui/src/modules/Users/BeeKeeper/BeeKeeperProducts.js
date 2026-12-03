@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
+
+import { getAllProducts } from "../../../services/ApiService";
 
 import {
   Box,
@@ -32,48 +34,8 @@ import {
 import "./BeeKeeperProducts.css";
 
 import logo from "../../../asserts/home/beeproducts.png";
-
-const initialProducts = [
-  {
-    id: 1,
-    name: "Spring Flowers Honey",
-    category: "Honey",
-    description: "Natural raw honey collected from spring flowers.",
-    price: 50,
-    stockQuantity: 20,
-    weightInGrams: 1000,
-    origin: "Romania",
-    brandName: "SmartHive",
-    active: true,
-    image: logo,
-  },
-  {
-    id: 2,
-    name: "Natural Bee Wax",
-    category: "Beeswax",
-    description: "Natural raw honey collected from spring flowers.",
-    price: 50,
-    stockQuantity: 20,
-    weightInGrams: 1000,
-    origin: "Romania",
-    brandName: "SmartHive",
-    active: true,
-    image: logo,
-  },
-  {
-    id: 3,
-    name: "Acacia Honey",
-    category: "Honey",
-    description: "Natural raw honey collected from spring flowers.",
-    price: 50,
-    stockQuantity: 20,
-    weightInGrams: 1000,
-    origin: "Romania",
-    brandName: "SmartHive",
-    active: true,
-    image: logo,
-  },
-];
+import { formatProductsList } from "../../../utils/IConstants";
+import { deleteProductById } from "../../../services/ApiService";
 
 const emptyProduct = {
   name: "",
@@ -86,9 +48,12 @@ const emptyProduct = {
   active: true,
   image: "",
 };
+const baseUrl = "../../../asserts";
 
 export default function BeekeeperProducts() {
-  const [products, setProducts] = useState(initialProducts);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
 
@@ -104,6 +69,31 @@ export default function BeekeeperProducts() {
 
   const [openDetails, setOpenDetails] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  // -------------------------
+  // GET PRODUCTS
+  // -------------------------
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+
+      const response = await getAllProducts();
+      const formattedData = formatProductsList(response.data);
+
+      setProducts(formattedData);
+      setError("");
+    } catch (err) {
+      setError("Unable to load products.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleViewDetails = (product) => {
     setSelectedProduct(product);
@@ -175,6 +165,16 @@ export default function BeekeeperProducts() {
       ...prev,
       [name]: value,
     }));
+  };
+
+  const getImageUrl = (image) => {
+    if (!image) return undefined;
+
+    if (image.startsWith("http")) {
+      return image;
+    }
+
+    return `http://localhost:8080${image}`;
   };
 
   // -------------------------
@@ -257,15 +257,22 @@ export default function BeekeeperProducts() {
   // -------------------------
   // DELETE PRODUCT
   // -------------------------
+  const handleDeleteProduct = async (id) => {
+    try {
+      const confirmed = window.confirm(
+        "Are you sure you want to delete this product?",
+      );
 
-  const handleDeleteProduct = (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this product?",
-    );
+      if (!confirmed) return;
 
-    if (!confirmed) return;
+      await deleteProductById(id);
 
-    setProducts((prev) => prev.filter((product) => product.id !== id));
+      setProducts((prevProducts) =>
+        prevProducts.filter((product) => product.id !== id),
+      );
+    } catch (error) {
+      console.error("Failed to delete product:", error);
+    }
   };
 
   // -------------------------
@@ -334,7 +341,7 @@ export default function BeekeeperProducts() {
 
       <TextField
         fullWidth
-        placeholder="Search products..."
+        placeholder=" 🔎︎ Search products..."
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         className="products-search"
@@ -376,8 +383,9 @@ export default function BeekeeperProducts() {
                 spacing={2}
                 className="product-information"
               >
+                {console.log(product.image)}
                 <Avatar
-                  src={product.image || undefined}
+                  src={require(`../../../asserts${product.image}`)}
                   alt={product.name}
                   variant="rounded"
                   className="product-image"
@@ -457,7 +465,7 @@ export default function BeekeeperProducts() {
         open={openDialog}
         onClose={handleCloseDialog}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
       >
         <DialogTitle className="product-dialog-title">
           {editingProduct ? "Edit Product" : "Add New Product"}
@@ -632,13 +640,13 @@ export default function BeekeeperProducts() {
         open={openDetails}
         onClose={handleCloseDetails}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
         className="product-details-dialog"
       >
         {selectedProduct && (
           <>
             <DialogTitle className="details-dialog-header">
-              <Typography variant="h5" fontWeight={600}>
+              <Typography variant="h8" fontWeight={600}>
                 Product Details
               </Typography>
 
@@ -652,11 +660,14 @@ export default function BeekeeperProducts() {
 
               <Box className="details-image-container">
                 <Avatar
-                  src={selectedProduct.image || undefined}
+                  src={
+                    require(`../../../asserts${selectedProduct.image}`) ||
+                    undefined
+                  }
                   variant="rounded"
                   className="details-product-image"
                 >
-                  <ImageOutlined />
+                  <ImageOutlined sx={{ fontSize: 30, color: "#999" }} />
                 </Avatar>
               </Box>
 
