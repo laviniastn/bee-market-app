@@ -22,7 +22,7 @@
 }
 
 .products-subtitle.MuiTypography-root {
-  font-size: 8px;
+  font-size: 10px;
   color: #777;
   margin-top: 5px;
 }
@@ -205,7 +205,10 @@
 
 .edit-product-icon.MuiIconButton-root {
   color: #666;
-  padding: 3px;
+  padding: 5px;
+  margin: 10px;
+  width: 10px;
+  height: 10px;
 }
 
 .edit-product-icon.MuiIconButton-root:hover {
@@ -217,7 +220,10 @@
 
 .delete-product-icon.MuiIconButton-root {
   color: #e53935;
-  padding: 3px;
+  padding: 5px;
+  margin: 10px;
+  width: 10px;
+  height: 10px;
 }
 
 .delete-product-icon.MuiIconButton-root:hover {
@@ -241,34 +247,43 @@
 /* IMAGE UPLOAD DIALOG */
 
 .product-dialog-title.MuiDialogTitle-root {
-  font-size: 23px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .product-upload-area {
   min-height: 160px;
-  padding: 18px;
+  padding: 10px;
   border: 2px dashed #dedede;
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 6px;
   background: #fffdfa;
 }
 
 .product-upload-preview.MuiAvatar-root {
   width: 100px;
   height: 100px;
-  border-radius: 10px;
+  border-radius: 5px;
 }
 
 .upload-button.MuiButton-root {
   color: #e85a00;
   border-color: #e85a00;
   text-transform: none;
-  border-radius: 20px;
+  border-radius: 10px;
+  text-transform: none;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+  height: 22px;
 }
 
 .upload-button.MuiButton-root:hover {
@@ -280,41 +295,41 @@
 
 @media (max-width: 768px) {
   .beekeeper-products {
-    padding: 16px;
-    border-radius: 18px;
+    padding: 8px;
+    border-radius: 10px;
   }
 
   .products-title.MuiTypography-root {
-    font-size: 24px;
+    font-size: 12px;
   }
 
   .products-subtitle.MuiTypography-root {
-    font-size: 14px;
+    font-size: 7px;
   }
 
   .add-product-button.MuiButton-root {
-    padding: 10px 15px;
-    font-size: 14px;
+    padding: 5px 10px;
+    font-size: 10px;
   }
 
   .products-statistics {
     padding: 0 5px;
-    gap: 10px;
+    gap: 5px;
   }
 
   .stat-number.MuiTypography-root {
-    font-size: 28px;
-    margin-bottom: 12px;
+    font-size: 14px;
+    margin-bottom: 6px;
   }
 
   .stat-label.MuiTypography-root {
-    font-size: 14px;
+    font-size: 10px;
   }
 
   .product-item-content {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 7px;
   }
 
   .product-actions {
@@ -329,35 +344,35 @@
   }
 
   .product-name.MuiTypography-root {
-    font-size: 18px;
+    font-size: 9px;
   }
 
   .product-price.MuiTypography-root {
-    font-size: 18px;
+    font-size: 9px;
   }
 }
 
 @media (max-width: 420px) {
   .products-header {
     align-items: flex-start;
-    gap: 10px;
+    gap: 5px;
   }
 
   .products-title.MuiTypography-root {
-    font-size: 21px;
+    font-size: 10px;
   }
 
   .add-product-button.MuiButton-root {
     padding: 9px 11px;
-    font-size: 12px;
+    font-size: 6px;
   }
 
   .inventory-title.MuiTypography-root {
-    font-size: 18px;
+    font-size: 9px;
   }
 
   .inventory-count.MuiTypography-root {
-    font-size: 13px;
+    font-size: 5px;
   }
 
   .product-actions {
@@ -370,6 +385,9 @@
 .view-product-icon.MuiIconButton-root {
   color: #777;
   padding: 5px;
+  margin: 10px;
+  width: 10px;
+  height: 10px;
 }
 
 .view-product-icon.MuiIconButton-root:hover {
@@ -463,6 +481,20 @@
   box-shadow: none;
   white-space: nowrap;
   margin-left: auto;
+  height: 22px;
+}
+
+.cancel-button {
+  background: #e85a00;
+  color: white;
+  text-transform: none;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
   height: 22px;
 }
 

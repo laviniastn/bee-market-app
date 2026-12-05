@@ -271,6 +271,7 @@ const formatProducts = (products) => {
 };
 
 const formatProductsList = (products) => {
+  console.log(products);
   return products.map((product) => ({
     id: product.id,
     name: product.name,

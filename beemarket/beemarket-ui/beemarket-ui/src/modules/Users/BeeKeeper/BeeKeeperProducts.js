@@ -37,6 +37,9 @@ import logo from "../../../asserts/home/beeproducts.png";
 import { formatProductsList } from "../../../utils/IConstants";
 import { deleteProductById } from "../../../services/ApiService";
 
+const categories = ["Honey", "Beeswax", "Propolis", "Pollen"];
+const statuses = ["Active", "Inactive"];
+
 const emptyProduct = {
   name: "",
   description: "",
@@ -206,6 +209,23 @@ export default function BeekeeperProducts() {
   // -------------------------
   // SAVE PRODUCT
   // -------------------------
+
+  const compactFieldSx = {
+    "& .MuiInputBase-root": {
+      fontSize: 10,
+      borderRadius: "5px",
+      height: "auto",
+      alignItems: "flex-start",
+    },
+    "& .MuiInputBase-inputMultiline": {
+      fontSize: 10,
+      padding: "4px 5px",
+      lineHeight: 1.5,
+    },
+    "& .MuiInputLabel-root": {
+      fontSize: 10,
+    },
+  };
 
   const handleSaveProduct = () => {
     if (
@@ -444,6 +464,7 @@ export default function BeekeeperProducts() {
                   onClick={() => handleDeleteProduct(product.id)}
                   className="delete-product-icon"
                   aria-label="Delete product"
+                  sx={{ width: 20, height: 20, gap: 4 }}
                 >
                   <Delete />
                 </IconButton>
@@ -466,13 +487,18 @@ export default function BeekeeperProducts() {
         onClose={handleCloseDialog}
         fullWidth
         maxWidth="xs"
+        sx={{
+          "& .MuiDialog-paper": {
+            maxHeight: "90vh",
+          },
+        }}
       >
         <DialogTitle className="product-dialog-title">
           {editingProduct ? "Edit Product" : "Add New Product"}
         </DialogTitle>
 
-        <DialogContent>
-          <Stack spacing={2} mt={1}>
+        <DialogContent sx={{ px: 2, py: 1 }}>
+          <Stack spacing={1.2} mt={0.5}>
             {/* IMAGE UPLOAD */}
 
             <Box className="product-upload-area">
@@ -483,7 +509,7 @@ export default function BeekeeperProducts() {
                   className="product-upload-preview"
                 />
               ) : (
-                <ImageOutlined sx={{ fontSize: 45, color: "#999" }} />
+                <ImageOutlined sx={{ fontSize: 25, color: "#999" }} />
               )}
 
               <Button
@@ -501,7 +527,11 @@ export default function BeekeeperProducts() {
                 />
               </Button>
 
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ fontSize: 10 }}
+              >
                 JPG, PNG or WEBP · Maximum 5 MB
               </Typography>
             </Box>
@@ -515,6 +545,8 @@ export default function BeekeeperProducts() {
               value={formData.name}
               onChange={handleChange}
               required
+              size="small"
+              sx={compactFieldSx}
             />
 
             {/* DESCRIPTION */}
@@ -527,6 +559,8 @@ export default function BeekeeperProducts() {
               name="description"
               value={formData.description}
               onChange={handleChange}
+              size="small"
+              sx={compactFieldSx}
             />
 
             {/* CATEGORY */}
@@ -538,14 +572,35 @@ export default function BeekeeperProducts() {
               name="category"
               value={formData.category}
               onChange={handleChange}
-              required
+              size="small"
+              sx={compactFieldSx}
+              slotProps={{
+                select: {
+                  MenuProps: {
+                    sx: {
+                      "& .MuiPaper-root": {
+                        maxHeight: 120,
+                      },
+                      "& .MuiList-root": {
+                        padding: "2px 0",
+                      },
+                      "& .MuiMenuItem-root": {
+                        minHeight: "unset",
+                        height: 24,
+                        fontSize: 11,
+                        padding: "2px 8px",
+                      },
+                    },
+                  },
+                },
+              }}
             >
-              <MenuItem value="Honey">Honey</MenuItem>
-              <MenuItem value="Beeswax">Beeswax</MenuItem>
-              <MenuItem value="Propolis">Propolis</MenuItem>
-              <MenuItem value="Pollen">Pollen</MenuItem>
+              {categories.map((category) => (
+                <MenuItem key={category} value={category}>
+                  {category}
+                </MenuItem>
+              ))}
             </TextField>
-
             {/* PRICE AND STOCK */}
 
             <Stack direction="row" spacing={2}>
@@ -560,6 +615,8 @@ export default function BeekeeperProducts() {
                 slotProps={{
                   htmlInput: { min: 0, step: "0.01" },
                 }}
+                size="small"
+                sx={compactFieldSx}
               />
 
               <TextField
@@ -573,6 +630,8 @@ export default function BeekeeperProducts() {
                 slotProps={{
                   htmlInput: { min: 0, step: 1 },
                 }}
+                size="small"
+                sx={compactFieldSx}
               />
             </Stack>
 
@@ -586,6 +645,8 @@ export default function BeekeeperProducts() {
                 type="number"
                 value={formData.weightInGrams}
                 onChange={handleChange}
+                size="small"
+                sx={compactFieldSx}
               />
 
               <TextField
@@ -594,6 +655,8 @@ export default function BeekeeperProducts() {
                 name="origin"
                 value={formData.origin}
                 onChange={handleChange}
+                size="small"
+                sx={compactFieldSx}
               />
             </Stack>
 
@@ -610,9 +673,34 @@ export default function BeekeeperProducts() {
                   active: event.target.value === "true",
                 }))
               }
+              size="small"
+              sx={compactFieldSx}
+              slotProps={{
+                select: {
+                  MenuProps: {
+                    sx: {
+                      "& .MuiPaper-root": {
+                        maxHeight: 120,
+                      },
+                      "& .MuiList-root": {
+                        padding: "2px 0",
+                      },
+                      "& .MuiMenuItem-root": {
+                        minHeight: "unset",
+                        height: 24,
+                        fontSize: 11,
+                        padding: "2px 8px",
+                      },
+                    },
+                  },
+                },
+              }}
             >
-              <MenuItem value="true">Active</MenuItem>
-              <MenuItem value="false">Inactive</MenuItem>
+              {statuses.map((status) => (
+                <MenuItem key={status} value={status}>
+                  {status}
+                </MenuItem>
+              ))}
             </TextField>
           </Stack>
         </DialogContent>
@@ -620,7 +708,11 @@ export default function BeekeeperProducts() {
         {/* DIALOG ACTIONS */}
 
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={handleCloseDialog} color="inherit">
+          <Button
+            onClick={handleCloseDialog}
+            color="inherit"
+            className="cancel-button"
+          >
             Cancel
           </Button>
 
