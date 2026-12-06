@@ -4,6 +4,7 @@ package com.beemarket.controllers;
 import com.beemarket.exceptions.types.DataNotFoundException;
 import com.beemarket.exceptions.types.InvalidParamException;
 import com.beemarket.model.jpa.Product;
+import com.beemarket.model.jpa.ProductRequest;
 import com.beemarket.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -36,7 +37,7 @@ public class ProductController {
 
     /**
      * CREATE Product endpoint
-     * @param product
+     * @param productRequest
      * @return
      * @throws NoSuchAlgorithmException
      */
@@ -62,11 +63,11 @@ public class ProductController {
             @ApiResponse(responseCode = "404", description = "Not found",
                     content = { @Content(mediaType = "application/json")})
     })
-    public ResponseEntity<Product> createProduct(@RequestBody Product product) throws NoSuchAlgorithmException {
+    public ResponseEntity<Product> createProduct(@RequestBody ProductRequest productRequest) throws NoSuchAlgorithmException {
         logger.debug("ProductController.createProduct(): {}");
         try {
 
-            return ResponseEntity.status(HttpStatus.CREATED).body(productService.createProduct(product));
+            return ResponseEntity.status(HttpStatus.CREATED).body(productService.createProductRequest(productRequest));
         }catch (Exception ex){
             logger.error("ProductController.createProduct(): {}, "+ ex.getMessage());
             throw ex;
@@ -162,10 +163,10 @@ public class ProductController {
             @ApiResponse(responseCode = "404", description = "Not found",
                     content = { @Content(mediaType = "application/json")})
     })
-    public ResponseEntity<Product> updateProduct(@RequestBody Product updatedProduct) throws DataNotFoundException {
+    public ResponseEntity<Product> updateProduct(@RequestBody ProductRequest updatedProduct) throws DataNotFoundException {
         logger.debug("ProductController.updateProduct(): {}");
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(productService.updateProduct( updatedProduct));
+            return ResponseEntity.status(HttpStatus.OK).body(productService.updateProductRequest( updatedProduct));
         }catch (Exception ex){
             logger.error("ProductController.updateProduct(): {}, "+ ex.getMessage());
             throw ex;

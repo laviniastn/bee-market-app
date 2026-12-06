@@ -484,10 +484,9 @@
   height: 22px;
 }
 
-.cancel-button {
-  background: #e85a00;
-  color: white;
-  text-transform: none;
+.cancel-button.MuiButton-root {
+  background: #777;
+  color: #fff;
   border-radius: 5px;
   padding: 2px 6px;
   font-size: 10px;
@@ -496,6 +495,11 @@
   box-shadow: none;
   white-space: nowrap;
   height: 22px;
+}
+
+.cancel-button.MuiButton-root:hover {
+  background: #777;
+  box-shadow: none;
 }
 
 .details-close-button.MuiButton-root:hover {

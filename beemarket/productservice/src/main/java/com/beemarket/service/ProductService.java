@@ -4,6 +4,8 @@ import com.beemarket.dto.ProductDTO;
 import com.beemarket.exceptions.types.DataNotFoundException;
 import com.beemarket.model.jpa.Category;
 import com.beemarket.model.jpa.Product;
+import com.beemarket.model.jpa.ProductRequest;
+import com.beemarket.repository.CategoryRepository;
 import com.beemarket.repository.ProductRepository;
 import com.beemarket.service.interfaces.ProductServiceInterface;
 import org.springframework.stereotype.Service;
@@ -15,9 +17,12 @@ import java.util.Optional;
 @Service
 public class ProductService implements ProductServiceInterface {
     ProductRepository productRepository;
+    CategoryRepository categoryRepository;
 
-    public ProductService(ProductRepository productRepository) {
+
+    public ProductService(ProductRepository productRepository,CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     @Override
@@ -27,6 +32,18 @@ public class ProductService implements ProductServiceInterface {
 
     @Override
     public Product createProduct(Product product) {
+        return productRepository.save(product);
+    }
+
+    public Product createProductRequest(ProductRequest productRequest) {
+
+        Optional<Category> category = categoryRepository.findByName(productRequest.getCategory());
+
+        if (!category.isPresent()) {
+            throw new DataNotFoundException("Category cannot be found!");
+        }
+
+        Product product = new Product(productRequest,category.get());
         return productRepository.save(product);
     }
 
@@ -76,6 +93,34 @@ public class ProductService implements ProductServiceInterface {
 
         productRepository.deleteByName(name);
     }
+
+    public Product updateProductRequest(ProductRequest productRequest) {
+        Optional<Product> productOptional = productRepository.findById(productRequest.getId());
+
+        if (!productOptional.isPresent()) {
+            throw new DataNotFoundException("Product cannot be found!");
+        }
+
+        Optional<Category> category = categoryRepository.findByName(productRequest.getCategory());
+        if (!category.isPresent()) {
+            throw new DataNotFoundException("Category cannot be found!");
+        }
+
+        Product product = productOptional.get();
+        product.setName(productRequest.getName());
+        product.setDescription(productRequest.getDescription());
+        product.setPrice(productRequest.getPrice());
+        product.setOrigin(productRequest.getOrigin());
+        product.setBrandName(productRequest.getBrandName());
+        product.setStockQuantity(productRequest.getStockQuantity());
+        product.setWeightInGrams(productRequest.getWeightInGrams());
+        product.setImagePath(productRequest.getImagePath());
+        product.setBeekeeperId(productRequest.getBeekeeperId());
+        product.setActive(productRequest.isActive());
+        product.setCategory(category.get());
+
+        return productRepository.save(product);
+    }
     @Override
     public Product updateProduct(Product updateProduct) throws DataNotFoundException {
         Optional<Product> productOptional = productRepository.findById(updateProduct.getId());
@@ -86,6 +131,16 @@ public class ProductService implements ProductServiceInterface {
 
         Product product = productOptional.get();
         product.setName(updateProduct.getName());
+        product.setDescription(updateProduct.getDescription());
+        product.setPrice(updateProduct.getPrice());
+        product.setOrigin(updateProduct.getOrigin());
+        product.setBrandName(updateProduct.getBrandName());
+        product.setStockQuantity(updateProduct.getStockQuantity());
+        product.setWeightInGrams(updateProduct.getWeightInGrams());
+        product.setImagePath(updateProduct.getImagePath());
+        product.setCategory(updateProduct.getCategory());
+        product.setBeekeeperId(updateProduct.getBeekeeperId());
+        product.setActive(updateProduct.isActive());
 
 
         return productRepository.save(product);

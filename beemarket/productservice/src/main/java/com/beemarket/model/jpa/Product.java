@@ -68,4 +68,20 @@ public class Product {
         this.beekeeperId = beekeeperId;
         this.category = category;
     }
+
+    public Product( ProductRequest productRequest, Category category) {
+        this.name =productRequest.getName();
+        this.description = productRequest.getDescription();
+        this.price = productRequest.getPrice();
+        this.stockQuantity = productRequest.getStockQuantity();
+        this.origin = productRequest.getOrigin();
+        this.brandName = productRequest.getBrandName();
+        this.weightInGrams = productRequest.getWeightInGrams();
+        this.active = productRequest.isActive();
+        this.imagePath=productRequest.getImagePath();
+        this.createdAt = productRequest.getCreatedAt();
+        this.updatedAt = productRequest.getUpdatedAt();
+        this.beekeeperId = productRequest.getBeekeeperId();
+        this.category = category;
+    }
 }

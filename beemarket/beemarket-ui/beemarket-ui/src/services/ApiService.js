@@ -33,6 +33,20 @@ function deleteProductById(id) {
   );
 }
 
+function createProduct(product) {
+  return axios.post(
+    `${PRODUCTS_BASE_URL}/productservice/products/create`,
+    product,
+  );
+}
+
+function updateProduct(product) {
+  return axios.put(
+    `${PRODUCTS_BASE_URL}/productservice/products/update`,
+    product,
+  );
+}
+
 export {
   login,
   createUser,
@@ -41,4 +55,6 @@ export {
   deleteUserById,
   getAllProducts,
   deleteProductById,
+  createProduct,
+  updateProduct,
 };

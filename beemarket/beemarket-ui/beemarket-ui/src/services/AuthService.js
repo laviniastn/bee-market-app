@@ -1,9 +1,11 @@
 export const USER_SESSION_ATTRIBUTE_EMAIL = "authenticatedUser";
 export const USER_SESSION_ATTRIBUTE_ROLE = "authenticatedUserRole";
+export const USER_SESSION_ATTRIBUTE_ID = "authenticatedUserId";
 
-function registerSuccessfulLogin(username, role) {
+function registerSuccessfulLogin(username, role, id) {
   sessionStorage.setItem(USER_SESSION_ATTRIBUTE_EMAIL, username);
   sessionStorage.setItem(USER_SESSION_ATTRIBUTE_ROLE, role);
+  sessionStorage.setItem(USER_SESSION_ATTRIBUTE_ID, id);
 }
 
 function logout() {
@@ -41,6 +43,12 @@ function getLoggedInUserEmail() {
   return user;
 }
 
+function getLoggedInUserId() {
+  let user = sessionStorage.getItem(USER_SESSION_ATTRIBUTE_ID);
+  if (user === null) return "";
+  return user;
+}
+
 function getLoggedInUserRole() {
   let role = sessionStorage.getItem(USER_SESSION_ATTRIBUTE_ROLE);
   if (role === null) return "";
@@ -56,4 +64,5 @@ export {
   hasUserLoggedInSellerRole,
   hasUserLoggedInAdminRole,
   hasUserLoggedInCustomerRole,
+  getLoggedInUserId,
 };

@@ -2,6 +2,7 @@ package com.beemarket.service.interfaces;
 
 import com.beemarket.exceptions.types.DataNotFoundException;
 import com.beemarket.model.jpa.Product;
+import com.beemarket.model.jpa.ProductRequest;
 
 import java.util.List;
 

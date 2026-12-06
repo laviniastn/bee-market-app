@@ -40,9 +40,14 @@ const Login = () => {
       // alert(JSON.stringify(values, null, 2));
       await login(values).then((result) => {
         const userData = result.data;
+        alert(JSON.stringify(userData, null, 2));
         setUser(values);
         pageRedirection(userData.roles[0]);
-        registerSuccessfulLogin(values.userEmail, userData.roles[0]);
+        registerSuccessfulLogin(
+          values.userEmail,
+          userData.roles[0],
+          userData.id,
+        );
       });
     },
   });

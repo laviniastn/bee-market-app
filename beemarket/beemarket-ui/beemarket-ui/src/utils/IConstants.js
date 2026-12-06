@@ -287,6 +287,39 @@ const formatProductsList = (products) => {
   }));
 };
 
+const formatProductData = (product) => {
+  return {
+    ...(product.id != null && { id: product.id }),
+    name: product.name,
+    category: product.category,
+    description: product.description,
+    price: Number(product.price),
+    stockQuantity: Number(product.stockQuantity),
+    weightInGrams: Number(product.weightInGrams) || 0,
+    origin: product.origin,
+    brandName: product.brandName,
+    active: product.active,
+    imagePath: product.imagePath || product.image || "",
+    beekeeperId: Number(product.beekeeperId),
+  };
+};
+
+const formatNewProductData = (product) => {
+  return {
+    name: product.name,
+    category: product.category,
+    description: product.description,
+    price: Number(product.price),
+    stockQuantity: Number(product.stockQuantity),
+    weightInGrams: Number(product.weightInGrams) || 0,
+    origin: product.origin,
+    brandName: product.brandName,
+    active: product.active,
+    imagePath: "/home/honey3.jpg",
+    beekeeperId: Number(product.beekeeperId),
+  };
+};
+
 const productsTitle = "Products";
 
 const productsSearch = {
@@ -313,4 +346,6 @@ export {
   productsSearch,
   formatUserData,
   formatProductsList,
+  formatProductData,
+  formatNewProductData,
 };

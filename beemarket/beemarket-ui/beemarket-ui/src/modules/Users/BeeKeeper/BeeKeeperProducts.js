@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import { getAllProducts } from "../../../services/ApiService";
+import { getLoggedInUserId } from "../../../services/AuthService";
 
 import {
   Box,
@@ -34,10 +35,18 @@ import {
 import "./BeeKeeperProducts.css";
 
 import logo from "../../../asserts/home/beeproducts.png";
-import { formatProductsList } from "../../../utils/IConstants";
-import { deleteProductById } from "../../../services/ApiService";
+import {
+  formatProductsList,
+  formatProductData,
+  formatNewProductData,
+} from "../../../utils/IConstants";
+import {
+  deleteProductById,
+  createProduct,
+  updateProduct,
+} from "../../../services/ApiService";
 
-const categories = ["Honey", "Beeswax", "Propolis", "Pollen"];
+const categories = ["HONEY", "BEESWAX"];
 const statuses = ["Active", "Inactive"];
 
 const emptyProduct = {
@@ -148,7 +157,16 @@ export default function BeekeeperProducts() {
     setEditingProduct(product);
 
     setFormData({
+      ...emptyProduct,
       ...product,
+      category:
+        typeof product.category === "object"
+          ? (product.category?.name ?? "")
+          : (product.category ?? ""),
+      active: product.active === true || product.active === "true",
+      price: product.price ?? "",
+      stockQuantity: product.stockQuantity ?? "",
+      weightInGrams: product.weightInGrams ?? "",
     });
 
     setImageFile(null);
@@ -168,16 +186,6 @@ export default function BeekeeperProducts() {
       ...prev,
       [name]: value,
     }));
-  };
-
-  const getImageUrl = (image) => {
-    if (!image) return undefined;
-
-    if (image.startsWith("http")) {
-      return image;
-    }
-
-    return `http://localhost:8080${image}`;
   };
 
   // -------------------------
@@ -227,16 +235,16 @@ export default function BeekeeperProducts() {
     },
   };
 
-  const handleSaveProduct = () => {
+  const handleSaveProduct = async () => {
     if (
-      !formData.name.trim() ||
+      !formData.name?.trim() ||
       !formData.category ||
       formData.price === "" ||
       formData.stockQuantity === "" ||
-      Number(formData.price) < 0 ||
-      Number(formData.stockQuantity) < 0 ||
       !Number.isFinite(Number(formData.price)) ||
-      !Number.isFinite(Number(formData.stockQuantity))
+      !Number.isFinite(Number(formData.stockQuantity)) ||
+      Number(formData.price) < 0 ||
+      Number(formData.stockQuantity) < 0
     ) {
       alert("Please complete all required fields.");
       return;
@@ -247,31 +255,54 @@ export default function BeekeeperProducts() {
       price: Number(formData.price),
       stockQuantity: Number(formData.stockQuantity),
       weightInGrams: Number(formData.weightInGrams) || 0,
-      image: imagePreview || formData.image,
+      active: Boolean(formData.active),
+      beekeeperId: Number(getLoggedInUserId()),
     };
+    alert(JSON.stringify(productData, null, 2));
 
-    if (editingProduct) {
-      setProducts((prev) =>
-        prev.map((product) =>
-          product.id === editingProduct.id
-            ? {
-                ...productData,
-                id: editingProduct.id,
-              }
-            : product,
-        ),
+    try {
+      if (editingProduct) {
+        const formattedProduct = formatProductData({
+          ...productData,
+          id: editingProduct.id,
+        });
+
+        alert(JSON.stringify(formattedProduct, null, 2));
+
+        const response = await updateProduct(formattedProduct);
+
+        const updatedProduct = formatProductsList([response.data])[0];
+
+        setProducts((prev) =>
+          prev.map((product) =>
+            product.id === editingProduct.id ? updatedProduct : product,
+          ),
+        );
+      } else {
+        // CREATE new product - POST
+
+        const formattedProduct = formatNewProductData({
+          ...productData,
+        });
+
+        alert(JSON.stringify(formattedProduct, null, 2));
+
+        const response = await createProduct(formattedProduct);
+
+        const createdProduct = formatProductsList([response.data])[0];
+
+        setProducts((prev) => [...prev, createdProduct]);
+      }
+
+      handleCloseDialog();
+    } catch (error) {
+      console.error("Product save error:", error.response?.data || error);
+
+      alert(
+        error.response?.data?.message ||
+          "Failed to save product. Check the backend response.",
       );
-    } else {
-      const newProduct = {
-        ...productData,
-        id: Date.now(),
-      };
-
-      setProducts((prev) => [...prev, newProduct]);
     }
-
-    setOpenDialog(false);
-    setImageFile(null);
   };
 
   // -------------------------
@@ -658,43 +689,32 @@ export default function BeekeeperProducts() {
                 size="small"
                 sx={compactFieldSx}
               />
-            </Stack>
 
+              <TextField
+                fullWidth
+                label="Brand Name"
+                name="brandName"
+                value={formData.brandName}
+                onChange={handleChange}
+                size="small"
+                sx={compactFieldSx}
+              />
+            </Stack>
             {/* STATUS */}
 
             <TextField
               select
               fullWidth
               label="Status"
-              value={String(formData.active)}
+              value={formData.active ? "Active" : "Inactive"}
               onChange={(event) =>
                 setFormData((prev) => ({
                   ...prev,
-                  active: event.target.value === "true",
+                  active: event.target.value === "Active",
                 }))
               }
               size="small"
               sx={compactFieldSx}
-              slotProps={{
-                select: {
-                  MenuProps: {
-                    sx: {
-                      "& .MuiPaper-root": {
-                        maxHeight: 120,
-                      },
-                      "& .MuiList-root": {
-                        padding: "2px 0",
-                      },
-                      "& .MuiMenuItem-root": {
-                        minHeight: "unset",
-                        height: 24,
-                        fontSize: 11,
-                        padding: "2px 8px",
-                      },
-                    },
-                  },
-                },
-              }}
             >
               {statuses.map((status) => (
                 <MenuItem key={status} value={status}>
@@ -709,6 +729,7 @@ export default function BeekeeperProducts() {
 
         <DialogActions sx={{ p: 2 }}>
           <Button
+            variant="contained"
             onClick={handleCloseDialog}
             color="inherit"
             className="cancel-button"
