@@ -11,6 +11,10 @@ function createUser(user) {
   return axios.post(`${BASE_URL}/userservice/users/create`, user);
 }
 
+function updateUser(user) {
+  return axios.put(`${BASE_URL}/userservice/users/update`, user);
+}
+
 function findUserByEmail(email) {
   return axios.get(`${BASE_URL}/userservice/users/find?email=` + email);
 }
@@ -50,6 +54,7 @@ function updateProduct(product) {
 export {
   login,
   createUser,
+  updateUser,
   findUserByEmail,
   getAllUsers,
   deleteUserById,
