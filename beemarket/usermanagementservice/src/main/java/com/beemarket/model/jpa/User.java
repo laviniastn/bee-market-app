@@ -23,6 +23,12 @@ public class User {
     private String userEmail;
     private String userPassword;
 
+    @Column(name = "profile_image", columnDefinition = "bytea")
+    private byte[] profileImage;
+
+    @Column(name = "profile_image_type")
+    private String profileImageType;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "user_roles",

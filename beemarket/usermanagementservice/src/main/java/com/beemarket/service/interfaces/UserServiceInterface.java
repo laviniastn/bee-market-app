@@ -3,6 +3,7 @@ package com.beemarket.service.interfaces;
 import com.beemarket.exceptions.types.DataNotFoundException;
 import com.beemarket.model.jpa.User;
 
+import java.security.NoSuchAlgorithmException;
 import java.util.List;
 
 public interface UserServiceInterface {
@@ -14,5 +15,5 @@ public interface UserServiceInterface {
 
     void deleteUserById(Integer id) throws DataNotFoundException;
 
-    User updateUser(User updateUser) throws DataNotFoundException;
+    User updateUser(User updateUser) throws DataNotFoundException, NoSuchAlgorithmException;
 }

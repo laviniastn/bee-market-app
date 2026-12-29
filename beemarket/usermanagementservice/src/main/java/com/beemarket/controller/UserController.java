@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
@@ -65,7 +66,7 @@ public class UserController {
         logger.debug("UserController.createUser(): {}");
         try {
         String passwordEncode = PasswordHash.hashPassword(user.getUserPassword());
-        user.setUserPassword(user.getUserPassword());
+        user.setUserPassword(passwordEncode);
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
         }catch (Exception ex){
             logger.error("UserController.createUser(): {}, "+ ex.getMessage());
@@ -198,7 +199,7 @@ public class UserController {
             @ApiResponse(responseCode = "404", description = "Not found",
                     content = { @Content(mediaType = "application/json")})
     })
-    public ResponseEntity<User> updateUser(@RequestBody User updatedUser) throws DataNotFoundException {
+    public ResponseEntity<User> updateUser(@RequestBody User updatedUser) throws DataNotFoundException, NoSuchAlgorithmException {
         logger.debug("UserController.updateUser(): {}");
         try {
         return ResponseEntity.status(HttpStatus.OK).body(userService.updateUser( updatedUser));
@@ -273,6 +274,35 @@ public class UserController {
             logger.error("UserController.deleteUserByEmail(): {}, "+ ex.getMessage());
             throw ex;
         }
+    }
+
+    @PutMapping(
+            value = "/{userId}/photo",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<Void> uploadUserImage(
+            @PathVariable Integer userId,
+            @RequestParam("photo") MultipartFile photo) {
+
+        userService.uploadUserImage(userId, photo);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{userId}/photo")
+    public ResponseEntity<byte[]> getUserImage(
+            @PathVariable Integer userId) {
+
+        User user = userService.findById(userId);
+
+        if (user.getProfileImage() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(
+                        user.getProfileImageType()))
+                .body(user.getProfileImage());
     }
 
 }

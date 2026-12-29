@@ -51,6 +51,16 @@ function updateProduct(product) {
   );
 }
 
+function uploadProfilePhoto(userId, formData) {
+  return axios.put(`${BASE_URL}/userservice/users/${userId}/photo`, formData);
+}
+
+function getProfilePhoto(userId) {
+  return axios.get(`${BASE_URL}/userservice/users/${userId}/photo`, {
+    responseType: "blob",
+  });
+}
+
 export {
   login,
   createUser,
@@ -62,4 +72,6 @@ export {
   deleteProductById,
   createProduct,
   updateProduct,
+  getProfilePhoto,
+  uploadProfilePhoto,
 };

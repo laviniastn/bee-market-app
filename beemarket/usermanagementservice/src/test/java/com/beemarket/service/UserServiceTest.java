@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
+import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -83,11 +84,11 @@ public class UserServiceTest {
     }
 
     @Test
-    public void userService_update() {
+    public void userService_update() throws NoSuchAlgorithmException {
         /**
          *  GIVEN
          */
-        Role expectedRole = new Role(1, Role.ROLE_CLIENT);
+        Role expectedRole = new Role(1, Role.ROLE_CUSTOMER);
         Set<Role> expectedRoles = new HashSet<>();
         expectedRoles.add(expectedRole);
         User expectedUser= new User(1,"Ana","Pop", "client@gmail.com","12345", expectedRoles);

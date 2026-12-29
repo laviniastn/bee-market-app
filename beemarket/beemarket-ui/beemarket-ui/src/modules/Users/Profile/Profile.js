@@ -1,14 +1,25 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "./Profile.css";
 
 import ProfileCard from "../../Users/Admin/components/ProfileCard";
 import ProfileDetailsCard from "../../Users/Admin/components/ProfileDetailsCard";
 import EditUserDetailsDialog from "../../Users/Admin/components/EditUserDetailsDialog";
 
-import { findUserByEmail, updateUser } from "../../../services/ApiService";
+import {
+  findUserByEmail,
+  updateUser,
+  uploadProfilePhoto,
+} from "../../../services/ApiService";
 
-import { getLoggedInUserEmail } from "../../../services/AuthService";
-import { formatUserData } from "../../../utils/IConstants";
+import {
+  getLoggedInUserEmail,
+  updateLoggedInUser,
+} from "../../../services/AuthService";
+
+import {
+  formatUserData,
+  formatUpdateUserData,
+} from "../../../utils/IConstants";
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -24,23 +35,50 @@ const Profile = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchUser = async () => {
+  const fetchUser = useCallback(async () => {
+    try {
       const data = await getUser();
-      setUser(data);
-    };
 
+      setUser({
+        ...data,
+      });
+    } catch (error) {
+      console.error("Error fetching user:", error);
+    }
+  }, []);
+
+  useEffect(() => {
     fetchUser();
   }, []);
 
   const handleSave = async (updatedUser) => {
     try {
-      await updateUser(updatedUser);
+      alert(JSON.stringify(updatedUser, null, 2));
 
-      setUser(updatedUser);
+      const formattedData = formatUpdateUserData(updatedUser);
+      alert(JSON.stringify(formattedData, null, 2));
+
+      await updateUser(formattedData);
+
+      updateLoggedInUser(updatedUser.userEmail, updatedUser.roleName);
+
+      fetchUser();
       setOpenEdit(false);
     } catch (error) {
       console.error("Error updating user:", error);
+    }
+  };
+
+  const handlePhotoUpload = async (file) => {
+    const formData = new FormData();
+    formData.append("photo", file);
+
+    try {
+      await uploadProfilePhoto(user.id, formData);
+
+      console.log("Profile photo uploaded successfully");
+    } catch (error) {
+      console.error("Photo upload failed:", error);
     }
   };
 
@@ -53,7 +91,7 @@ const Profile = () => {
       <div className="admin-box">
         <div className="admin-box1">
           <center>
-            <ProfileCard user={user} />
+            <ProfileCard user={user} onPhotoUpload={handlePhotoUpload} />
           </center>
         </div>
 

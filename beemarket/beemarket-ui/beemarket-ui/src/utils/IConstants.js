@@ -1,5 +1,3 @@
-import logo from "../asserts/home/honey3.jpg";
-
 const homeCards = [
   {
     id: 1,
@@ -205,10 +203,22 @@ const formatUserData = (data) => {
     firstName: data.firstName,
     lastName: data.lastName,
     userEmail: data.userEmail,
+    userPhoto: data.profileImage,
+    userPhotoType: data.profileImageType,
     roleName: data.roles?.[0]?.roleName || "",
   };
 };
 
+const formatUpdateUserData = (data) => {
+  alert(JSON.stringify(data, null, 2));
+  return {
+    id: data.id,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    userEmail: data.userEmail,
+    roles: [{ id: null, roleName: data.roleName }],
+  };
+};
 const usersSearch = {
   field: "userEmail",
   label: "Search by email...",
@@ -339,6 +349,7 @@ export {
   headUsersCells,
   usersTitle,
   formatUsers,
+  formatUpdateUserData,
   usersSearch,
   headProductsCells,
   formatProducts,

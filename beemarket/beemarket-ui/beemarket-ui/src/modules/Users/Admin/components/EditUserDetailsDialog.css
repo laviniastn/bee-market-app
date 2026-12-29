@@ -1,0 +1,36 @@
+.cancel-button.MuiButton-root {
+  background: #777;
+  color: #fff;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+  height: 22px;
+}
+
+.cancel-button.MuiButton-root:hover {
+  background: #777;
+  box-shadow: none;
+}
+
+.save-details-button.MuiButton-root {
+  background: #efcc00;
+  color: #fff;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+  margin-left: auto;
+  height: 22px;
+}
+
+.save-details-button.MuiButton-root:hover {
+  background: #efcc00;
+  box-shadow: none;
+}

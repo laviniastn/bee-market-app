@@ -11,34 +11,18 @@ import {
   Divider,
   Grid,
   Typography,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
 } from "@mui/material";
 
 import SaveIcon from "@mui/icons-material/Save";
 import CloseIcon from "@mui/icons-material/Close";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-
-const roles = [
-  { value: "ROLE_ADMIN", label: "Admin" },
-  { value: "ROLE_CUSTOMER", label: "Customer" },
-  { value: "ROLE_BEEKEEPER", label: "Beekeeper" },
-];
-
-const menuItemStyle = {
-  fontSize: "13px",
-  minHeight: "24px",
-  py: 0.3,
-};
+import "./EditUserDetailsDialog.css";
 
 export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
     userEmail: "",
-    roleName: "",
   });
 
   useEffect(() => {
@@ -47,7 +31,6 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
         firstName: user.firstName || "",
         lastName: user.lastName || "",
         userEmail: user.userEmail || "",
-        roleName: user.roleName || "",
       });
     }
   }, [user, open]);
@@ -72,10 +55,10 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
       backgroundColor: "#fff",
     },
     "& .MuiInputLabel-root": {
-      fontSize: "13px",
+      fontSize: "11px",
     },
     "& .MuiInputBase-input": {
-      fontSize: "13px",
+      fontSize: "11px",
     },
   };
 
@@ -116,7 +99,7 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
           <Box>
             <Typography
               sx={{
-                fontSize: "13px",
+                fontSize: "11px",
                 fontWeight: 600,
                 color: "#555",
                 mb: 2,
@@ -164,60 +147,6 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
               </Grid>
             </Grid>
           </Box>
-
-          <Divider sx={{ my: 2.5 }} />
-
-          <Box>
-            <Typography
-              sx={{
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "#555",
-                mb: 2,
-              }}
-            >
-              Account Information
-            </Typography>
-
-            <Grid container spacing={2}>
-              <Grid item xs={12}>
-                <FormControl fullWidth size="small" sx={{ width: "180px" }}>
-                  <InputLabel id="role-label">Role</InputLabel>
-
-                  <Select
-                    labelId="role-label"
-                    name="roleName"
-                    value={formData.roleName}
-                    label="Role"
-                    onChange={handleChange}
-                    sx={{
-                      borderRadius: 2,
-                      fontSize: "13px",
-                      "& .MuiSelect-select": {
-                        padding: "8px 10px",
-                        fontSize: "13px",
-                      },
-                    }}
-                    MenuProps={{
-                      PaperProps: {
-                        sx: { width: "150px", fontSize: "13px" },
-                      },
-                    }}
-                  >
-                    {roles.map((role) => (
-                      <MenuItem
-                        key={role.value}
-                        value={role.value}
-                        sx={menuItemStyle}
-                      >
-                        {role.label}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-            </Grid>
-          </Box>
         </Box>
       </DialogContent>
       <Divider />
@@ -231,6 +160,7 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
         <Button
           onClick={onClose}
           startIcon={<CloseIcon />}
+          className="cancel-button"
           sx={{
             textTransform: "none",
             color: "text.secondary",
@@ -246,15 +176,9 @@ export default function EditUserDetailsDialog({ open, user, onClose, onSave }) {
           variant="contained"
           onClick={handleSave}
           startIcon={<SaveIcon />}
+          className="save-details-button"
           sx={{
             textTransform: "none",
-            fontSize: "11px",
-            fontWeight: 500,
-            backgroundColor: "#efcc00",
-            color: "#222",
-            borderRadius: 2,
-            px: 1.5,
-            py: 0.3,
             boxShadow: "none",
             "&:hover": {
               backgroundColor: "#dcb900",
