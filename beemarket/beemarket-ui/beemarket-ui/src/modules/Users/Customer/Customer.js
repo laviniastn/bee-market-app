@@ -1,6 +1,8 @@
 import React from "react";
 import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
 import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
+import Profile from "../../Users/Profile/Profile.js";
+import BeekeeperProducts from "../BeeKeeper/BeeKeeperProducts.js";
 import { useState, useEffect } from "react";
 import { customerSidebar } from "../../../utils/IConstants.js";
 import { useNavigate } from "react-router-dom";
@@ -13,6 +15,8 @@ import {
 const Customer = () => {
   const [entries, setEntries] = useState([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [side, setSide] = useState("profile");
+
   const [userLogged] = useState(isUserLoggedIn());
   const navigate = useNavigate();
 
@@ -44,8 +48,15 @@ const Customer = () => {
           isOpen={isSidebarOpen}
           onClose={closeSidebar}
           handleLogout={handleLogout}
+          setSide={setSide}
           toPath={"/customer"}
         />
+        {side === "profile" && <Profile />}
+        {side === "products" && (
+          <div className="beek-products">
+            <BeekeeperProducts />
+          </div>
+        )}
       </main>
     </>
   );
