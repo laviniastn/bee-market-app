@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+
 import UserNavbar from "./../../Navbar/UserNavbar/UserNavbar.js";
 import BeeSidebar from "./../../Sidebar/BeeSidebar.js";
 import Profile from "../../Users/Profile/Profile.js";
-import BeekeeperProducts from "../BeeKeeper/BeeKeeperProducts.js";
-import { useState, useEffect } from "react";
+import ProductsList from "./ProductsList.js";
+
 import { customerSidebar } from "../../../utils/IConstants.js";
 import { useNavigate } from "react-router-dom";
+
 import {
   logout,
   isUserLoggedIn,
@@ -21,7 +23,7 @@ const Customer = () => {
   const navigate = useNavigate();
 
   const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+    setIsSidebarOpen((prev) => !prev);
   };
 
   const closeSidebar = () => {
@@ -29,19 +31,24 @@ const Customer = () => {
   };
 
   const handleLogout = () => {
-    if (userLogged === true) logout();
+    if (userLogged) logout();
+
     navigate("/login");
     window.location.reload();
   };
 
   useEffect(() => {
-    if (hasUserLoggedInCustomerRole) setEntries(customerSidebar);
-    else setEntries([]);
+    if (hasUserLoggedInCustomerRole()) {
+      setEntries(customerSidebar);
+    } else {
+      setEntries([]);
+    }
   }, []);
 
   return (
     <>
       <UserNavbar onMenuClick={toggleSidebar} />
+
       <main>
         <BeeSidebar
           entries={entries}
@@ -49,13 +56,16 @@ const Customer = () => {
           onClose={closeSidebar}
           handleLogout={handleLogout}
           setSide={setSide}
-          toPath={"/customer"}
+          toPath="/customer"
         />
+
         {side === "profile" && <Profile />}
+
         {side === "products" && (
-          <div className="beek-products">
-            <BeekeeperProducts />
-          </div>
+          <ProductsList
+            onAddToCart={(product) => alert("Add to cart:", product)}
+            onViewProduct={(product) => alert("View product:", product)}
+          />
         )}
       </main>
     </>

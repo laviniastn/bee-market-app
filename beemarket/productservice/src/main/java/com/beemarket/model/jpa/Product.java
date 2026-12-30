@@ -40,7 +40,12 @@ public class Product {
 
     private boolean active;
 
-    private String imagePath;
+
+    @Column(name = "product_image", columnDefinition = "bytea")
+    private byte[] productImage;
+
+    @Column(name = "product_image_type")
+    private String productImageType;
 
 
     private LocalDateTime createdAt;
@@ -53,7 +58,7 @@ public class Product {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    public Product(String name, String description, BigDecimal price, Integer stockQuantity, String origin, String brandName,String imagePath, Integer weightInGrams, boolean active, LocalDateTime createdAt, LocalDateTime updatedAt, Integer beekeeperId, Category category) {
+    public Product(String name, String description, BigDecimal price, Integer stockQuantity, String origin, String brandName, Integer weightInGrams, boolean active, LocalDateTime createdAt, LocalDateTime updatedAt, Integer beekeeperId, Category category) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -62,9 +67,8 @@ public class Product {
         this.brandName = brandName;
         this.weightInGrams = weightInGrams;
         this.active = active;
-        this.imagePath=imagePath;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
         this.beekeeperId = beekeeperId;
         this.category = category;
     }
@@ -78,9 +82,8 @@ public class Product {
         this.brandName = productRequest.getBrandName();
         this.weightInGrams = productRequest.getWeightInGrams();
         this.active = productRequest.isActive();
-        this.imagePath=productRequest.getImagePath();
-        this.createdAt = productRequest.getCreatedAt();
-        this.updatedAt = productRequest.getUpdatedAt();
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
         this.beekeeperId = productRequest.getBeekeeperId();
         this.category = category;
     }

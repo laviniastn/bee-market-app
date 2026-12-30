@@ -30,8 +30,8 @@ public class ProductServiceApplication {
             categoryService.createCategory(category1);
             categoryService.createCategory(category2);
 
-            productService.createProductRecord(new ProductDTO("Spring Flowers Honey", "Raw", new BigDecimal(50), 20, "Romania", "SmartHive", "/home/beeproducts.png",1000, true, LocalDateTime.now(), LocalDateTime.now(), 1), category1);
-            productService.createProductRecord(new ProductDTO("Natural Bee Wax", "Raw", new BigDecimal(20), 10, "Romania", "SmartHive", "/home/honey3.jpg",500, true, LocalDateTime.now(), LocalDateTime.now(), 1), category2);
+            productService.createProductRecord(new ProductDTO("Spring Flowers Honey", "Raw", new BigDecimal(50), 20, "Romania", "SmartHive",1000, true, LocalDateTime.now(), LocalDateTime.now(), 1), category1);
+            productService.createProductRecord(new ProductDTO("Natural Bee Wax", "Raw", new BigDecimal(20), 10, "Romania", "SmartHive",500, true, LocalDateTime.now(), LocalDateTime.now(), 1), category2);
 
         };
     }

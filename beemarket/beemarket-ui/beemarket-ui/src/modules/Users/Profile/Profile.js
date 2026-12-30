@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import "./Profile.css";
 
-import ProfileCard from "../../Users/Admin/components/ProfileCard";
-import ProfileDetailsCard from "../../Users/Admin/components/ProfileDetailsCard";
-import EditUserDetailsDialog from "../../Users/Admin/components/EditUserDetailsDialog";
+import ProfileCard from "./components/ProfileCard";
+import ProfileDetailsCard from "./components/ProfileDetailsCard";
+import EditUserDetailsDialog from "./components/EditUserDetailsDialog";
 
 import {
   findUserByEmail,

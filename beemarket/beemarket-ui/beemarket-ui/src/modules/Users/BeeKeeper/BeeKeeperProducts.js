@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 import { getAllProducts } from "../../../services/ApiService";
 import { getLoggedInUserId } from "../../../services/AuthService";
@@ -34,7 +34,6 @@ import {
 
 import "./BeeKeeperProducts.css";
 
-import logo from "../../../asserts/home/beeproducts.png";
 import {
   formatProductsList,
   formatProductData,
@@ -45,6 +44,8 @@ import {
   createProduct,
   updateProduct,
 } from "../../../services/ApiService";
+
+import test from "../../../asserts/home/honey3.jpg";
 
 const categories = ["HONEY", "BEESWAX"];
 const statuses = ["Active", "Inactive"];
@@ -60,7 +61,6 @@ const emptyProduct = {
   active: true,
   image: "",
 };
-const baseUrl = "../../../asserts";
 
 export default function BeekeeperProducts() {
   const [products, setProducts] = useState([]);
@@ -170,7 +170,7 @@ export default function BeekeeperProducts() {
     });
 
     setImageFile(null);
-    setImagePreview(product.image || "");
+    setImagePreview(getProductImage(product) || "");
 
     setOpenDialog(true);
   };
@@ -326,6 +326,16 @@ export default function BeekeeperProducts() {
     }
   };
 
+  const getProductImage = (product) => {
+    if (!product?.image) return test;
+
+    if (product.image.startsWith("data:")) {
+      return product.image;
+    }
+
+    return `data:${product.imageType || "image/png"};base64,${product.image}`;
+  };
+
   // -------------------------
   // CLOSE DIALOG
   // -------------------------
@@ -434,9 +444,8 @@ export default function BeekeeperProducts() {
                 spacing={2}
                 className="product-information"
               >
-                {console.log(product.image)}
                 <Avatar
-                  src={require(`../../../asserts${product.image}`)}
+                  src={getProductImage(product)}
                   alt={product.name}
                   variant="rounded"
                   className="product-image"
@@ -773,10 +782,7 @@ export default function BeekeeperProducts() {
 
               <Box className="details-image-container">
                 <Avatar
-                  src={
-                    require(`../../../asserts${selectedProduct.image}`) ||
-                    undefined
-                  }
+                  src={getProductImage(selectedProduct)}
                   variant="rounded"
                   className="details-product-image"
                 >

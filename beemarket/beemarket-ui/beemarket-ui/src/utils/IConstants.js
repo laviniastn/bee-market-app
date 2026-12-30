@@ -293,7 +293,8 @@ const formatProductsList = (products) => {
     origin: product.origin,
     brandName: product.brandName,
     active: product.active,
-    image: product.imagePath,
+    image: product.productImage,
+    imageType: product.productImageType,
   }));
 };
 
