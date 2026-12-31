@@ -52,7 +52,7 @@ public class ProductController {
     )
     public ResponseEntity<Product> createProduct(
             @RequestParam("product") String productJson,
-            @RequestParam(value = "productImage", required = false)
+            @RequestParam(value = "image", required = false)
             MultipartFile productImage
     ) throws Exception {
 
@@ -134,34 +134,47 @@ public class ProductController {
         }
     }
 
-    /**
-     * UPDATE Product
-     * @param updatedProduct
-     * @return
-     */
-    @PutMapping(value = "/update")
+    @PutMapping(
+            value = "/update",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
     @Operation(
-            summary="Update Product", // heading for the API METHOD
-            description = "This  API is used to update a product"
+            summary = "Update Product",
+            description = "This API is used to update a product"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Ok",
-                    content = { @Content(mediaType = "application/json" )}),
-            @ApiResponse(responseCode = "400", description = "Bad request",
-                    content = { @Content(mediaType = "application/json")}),
-            @ApiResponse(responseCode = "401", description = "Not authorized",
-                    content = @Content),
-            @ApiResponse(responseCode = "403", description = "Forbidden",
-                    content = { @Content(mediaType = "application/json")}),
-            @ApiResponse(responseCode = "404", description = "Not found",
-                    content = { @Content(mediaType = "application/json")})
+            @ApiResponse(responseCode = "200", description = "Ok"),
+            @ApiResponse(responseCode = "400", description = "Bad request"),
+            @ApiResponse(responseCode = "401", description = "Not authorized"),
+            @ApiResponse(responseCode = "403", description = "Forbidden"),
+            @ApiResponse(responseCode = "404", description = "Not found")
     })
-    public ResponseEntity<Product> updateProduct(@RequestBody ProductRequest updatedProduct) throws DataNotFoundException {
-        logger.debug("ProductController.updateProduct(): {}");
+    public ResponseEntity<Product> updateProduct(
+            @RequestParam("product") String productJson,
+            @RequestParam(value = "image", required = false)
+            MultipartFile productImage
+    ) throws Exception {
+
+        logger.debug("ProductController.updateProduct()");
+
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(productService.updateProductRequest( updatedProduct));
-        }catch (Exception ex){
-            logger.error("ProductController.updateProduct(): {}, "+ ex.getMessage());
+            ObjectMapper objectMapper = new ObjectMapper();
+
+            ProductRequest updatedProduct =
+                    objectMapper.readValue(productJson, ProductRequest.class);
+
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body(productService.updateProductRequest(
+                            updatedProduct,
+                            productImage
+                    ));
+
+        } catch (Exception ex) {
+            logger.error(
+                    "ProductController.updateProduct(): {}"+
+                    ex.getMessage()
+            );
             throw ex;
         }
     }

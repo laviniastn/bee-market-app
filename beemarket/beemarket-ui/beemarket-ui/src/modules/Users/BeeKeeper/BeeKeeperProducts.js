@@ -19,6 +19,8 @@ import {
   DialogActions,
   MenuItem,
   InputAdornment,
+  Alert,
+  CircularProgress,
 } from "@mui/material";
 
 import {
@@ -34,11 +36,8 @@ import {
 
 import "./BeeKeeperProducts.css";
 
-import {
-  formatProductsList,
-  formatProductData,
-  formatNewProductData,
-} from "../../../utils/IConstants";
+import { formatProductsList } from "../../../utils/IConstants";
+
 import {
   deleteProductById,
   createProduct,
@@ -58,25 +57,23 @@ const emptyProduct = {
   stockQuantity: "",
   weightInGrams: "",
   origin: "",
+  brandName: "",
   active: true,
-  image: "",
 };
 
 export default function BeekeeperProducts() {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
 
   const [openDialog, setOpenDialog] = useState(false);
-
   const [editingProduct, setEditingProduct] = useState(null);
 
   const [formData, setFormData] = useState(emptyProduct);
 
   const [imageFile, setImageFile] = useState(null);
-
   const [imagePreview, setImagePreview] = useState("");
 
   const [openDetails, setOpenDetails] = useState(false);
@@ -93,28 +90,36 @@ export default function BeekeeperProducts() {
   const fetchProducts = async () => {
     try {
       setLoading(true);
+      setError("");
 
       const response = await getAllProducts();
       const formattedData = formatProductsList(response.data);
 
       setProducts(formattedData);
-      setError("");
     } catch (err) {
+      console.error("Error loading products:", err);
       setError("Unable to load products.");
-      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleViewDetails = (product) => {
-    setSelectedProduct(product);
-    setOpenDetails(true);
-  };
+  // -------------------------
+  // PRODUCT IMAGE
+  // -------------------------
 
-  const handleCloseDetails = () => {
-    setOpenDetails(false);
-    setSelectedProduct(null);
+  const getProductImage = (product) => {
+    const image = product?.image || product?.productImage;
+
+    if (!image) return test;
+
+    if (typeof image !== "string") return test;
+
+    if (image.startsWith("data:")) {
+      return image;
+    }
+
+    return `data:${product.imageType || product.productImageType || "image/png"};base64,${image}`;
   };
 
   // -------------------------
@@ -133,19 +138,33 @@ export default function BeekeeperProducts() {
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) =>
-      product.name.toLowerCase().includes(search.toLowerCase()),
+      product.name?.toLowerCase().includes(search.toLowerCase()),
     );
   }, [products, search]);
+
+  // -------------------------
+  // IMAGE PREVIEW CLEANUP
+  // -------------------------
+
+  const clearImagePreview = () => {
+    if (imagePreview?.startsWith("blob:")) {
+      URL.revokeObjectURL(imagePreview);
+    }
+  };
 
   // -------------------------
   // ADD PRODUCT
   // -------------------------
 
   const handleAddProduct = () => {
+    clearImagePreview();
+
     setEditingProduct(null);
     setFormData({ ...emptyProduct });
     setImageFile(null);
     setImagePreview("");
+    setError("");
+
     setOpenDialog(true);
   };
 
@@ -154,6 +173,8 @@ export default function BeekeeperProducts() {
   // -------------------------
 
   const handleEditProduct = (product) => {
+    clearImagePreview();
+
     setEditingProduct(product);
 
     setFormData({
@@ -170,7 +191,8 @@ export default function BeekeeperProducts() {
     });
 
     setImageFile(null);
-    setImagePreview(getProductImage(product) || "");
+    setImagePreview(getProductImage(product));
+    setError("");
 
     setOpenDialog(true);
   };
@@ -198,24 +220,171 @@ export default function BeekeeperProducts() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file.");
+      setError("Please select a valid image file.");
+      event.target.value = "";
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image size must be less than 5 MB.");
+      setError("Image size must be less than 5 MB.");
+      event.target.value = "";
       return;
     }
 
+    clearImagePreview();
+
     setImageFile(file);
-
-    const previewUrl = URL.createObjectURL(file);
-
-    setImagePreview(previewUrl);
+    setImagePreview(URL.createObjectURL(file));
+    setError("");
   };
 
   // -------------------------
   // SAVE PRODUCT
+  // -------------------------
+
+  const handleSaveProduct = async () => {
+    if (
+      !formData.name.trim() ||
+      !formData.category ||
+      formData.price === "" ||
+      formData.stockQuantity === ""
+    ) {
+      setError("Please complete all required fields.");
+      return;
+    }
+
+    const price = Number(formData.price);
+    const stock = Number(formData.stockQuantity);
+    const weight = Number(formData.weightInGrams || 0);
+
+    if (
+      !Number.isFinite(price) ||
+      !Number.isFinite(stock) ||
+      !Number.isFinite(weight) ||
+      price < 0 ||
+      stock < 0 ||
+      weight < 0 ||
+      !Number.isInteger(stock)
+    ) {
+      setError("Please enter valid non-negative numeric values.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const productData = {
+        ...(editingProduct?.id && {
+          id: editingProduct.id,
+        }),
+        name: formData.name.trim(),
+        description: formData.description,
+        category: formData.category,
+        price,
+        stockQuantity: stock,
+        weightInGrams: weight,
+        origin: formData.origin,
+        brandName: formData.brandName,
+        active: Boolean(formData.active),
+        beekeeperId: getLoggedInUserId(),
+      };
+
+      const data = new FormData();
+
+      // Product JSON
+      data.append("product", JSON.stringify(productData));
+
+      // New image, if selected
+      if (imageFile) {
+        data.append("image", imageFile);
+      }
+
+      let response;
+
+      if (editingProduct) {
+        response = await updateProduct(data);
+      } else {
+        response = await createProduct(data);
+      }
+
+      const savedProduct = formatProductsList([response.data])[0];
+
+      setProducts((prev) => {
+        if (editingProduct) {
+          return prev.map((product) =>
+            product.id === savedProduct.id ? savedProduct : product,
+          );
+        }
+
+        return [...prev, savedProduct];
+      });
+
+      handleCloseDialog();
+    } catch (err) {
+      console.error("Error saving product:", err);
+
+      setError(
+        err.response?.data?.message ||
+          "An error occurred while saving the product.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // -------------------------
+  // DELETE PRODUCT
+  // -------------------------
+
+  const handleDeleteProduct = async (id) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this product?",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteProductById(id);
+
+      setProducts((prev) => prev.filter((product) => product.id !== id));
+    } catch (err) {
+      console.error("Failed to delete product:", err);
+      setError("Unable to delete product.");
+    }
+  };
+
+  // -------------------------
+  // PRODUCT DETAILS
+  // -------------------------
+
+  const handleViewDetails = (product) => {
+    setSelectedProduct(product);
+    setOpenDetails(true);
+  };
+
+  const handleCloseDetails = () => {
+    setOpenDetails(false);
+    setSelectedProduct(null);
+  };
+
+  // -------------------------
+  // CLOSE DIALOG
+  // -------------------------
+
+  const handleCloseDialog = () => {
+    clearImagePreview();
+
+    setOpenDialog(false);
+    setEditingProduct(null);
+    setFormData({ ...emptyProduct });
+    setImageFile(null);
+    setImagePreview("");
+    setError("");
+  };
+
+  // -------------------------
+  // COMPACT FIELD STYLE
   // -------------------------
 
   const compactFieldSx = {
@@ -235,116 +404,9 @@ export default function BeekeeperProducts() {
     },
   };
 
-  const handleSaveProduct = async () => {
-    if (
-      !formData.name?.trim() ||
-      !formData.category ||
-      formData.price === "" ||
-      formData.stockQuantity === "" ||
-      !Number.isFinite(Number(formData.price)) ||
-      !Number.isFinite(Number(formData.stockQuantity)) ||
-      Number(formData.price) < 0 ||
-      Number(formData.stockQuantity) < 0
-    ) {
-      alert("Please complete all required fields.");
-      return;
-    }
-
-    const productData = {
-      ...formData,
-      price: Number(formData.price),
-      stockQuantity: Number(formData.stockQuantity),
-      weightInGrams: Number(formData.weightInGrams) || 0,
-      active: Boolean(formData.active),
-      beekeeperId: Number(getLoggedInUserId()),
-    };
-    alert(JSON.stringify(productData, null, 2));
-
-    try {
-      if (editingProduct) {
-        const formattedProduct = formatProductData({
-          ...productData,
-          id: editingProduct.id,
-        });
-
-        alert(JSON.stringify(formattedProduct, null, 2));
-
-        const response = await updateProduct(formattedProduct);
-
-        const updatedProduct = formatProductsList([response.data])[0];
-
-        setProducts((prev) =>
-          prev.map((product) =>
-            product.id === editingProduct.id ? updatedProduct : product,
-          ),
-        );
-      } else {
-        // CREATE new product - POST
-
-        const formattedProduct = formatNewProductData({
-          ...productData,
-        });
-
-        alert(JSON.stringify(formattedProduct, null, 2));
-
-        const response = await createProduct(formattedProduct);
-
-        const createdProduct = formatProductsList([response.data])[0];
-
-        setProducts((prev) => [...prev, createdProduct]);
-      }
-
-      handleCloseDialog();
-    } catch (error) {
-      console.error("Product save error:", error.response?.data || error);
-
-      alert(
-        error.response?.data?.message ||
-          "Failed to save product. Check the backend response.",
-      );
-    }
-  };
-
   // -------------------------
-  // DELETE PRODUCT
+  // RENDER
   // -------------------------
-  const handleDeleteProduct = async (id) => {
-    try {
-      const confirmed = window.confirm(
-        "Are you sure you want to delete this product?",
-      );
-
-      if (!confirmed) return;
-
-      await deleteProductById(id);
-
-      setProducts((prevProducts) =>
-        prevProducts.filter((product) => product.id !== id),
-      );
-    } catch (error) {
-      console.error("Failed to delete product:", error);
-    }
-  };
-
-  const getProductImage = (product) => {
-    if (!product?.image) return test;
-
-    if (product.image.startsWith("data:")) {
-      return product.image;
-    }
-
-    return `data:${product.imageType || "image/png"};base64,${product.image}`;
-  };
-
-  // -------------------------
-  // CLOSE DIALOG
-  // -------------------------
-
-  const handleCloseDialog = () => {
-    setOpenDialog(false);
-    setImageFile(null);
-    setImagePreview("");
-  };
 
   return (
     <Box className="beekeeper-products">
@@ -374,12 +436,19 @@ export default function BeekeeperProducts() {
         </Button>
       </Stack>
 
+      {/* PAGE ERROR */}
+
+      {error && !openDialog && (
+        <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
+          {error}
+        </Alert>
+      )}
+
       {/* STATISTICS */}
 
       <Box className="products-statistics">
         <Box>
           <Typography className="stat-number">{totalProducts}</Typography>
-
           <Typography className="stat-label">Products</Typography>
         </Box>
 
@@ -387,13 +456,11 @@ export default function BeekeeperProducts() {
           <Typography className="stat-number active-number">
             {activeProducts}
           </Typography>
-
           <Typography className="stat-label">Active</Typography>
         </Box>
 
         <Box>
           <Typography className="stat-number">{inactiveProducts}</Typography>
-
           <Typography className="stat-label">Inactive</Typography>
         </Box>
       </Box>
@@ -402,7 +469,7 @@ export default function BeekeeperProducts() {
 
       <TextField
         fullWidth
-        placeholder=" 🔎︎ Search products..."
+        placeholder="Search products..."
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         className="products-search"
@@ -427,100 +494,108 @@ export default function BeekeeperProducts() {
           <Typography className="inventory-title">Product inventory</Typography>
 
           <Typography className="inventory-count">
-            ( {filteredProducts.length} products )
+            ({filteredProducts.length} products)
           </Typography>
         </Stack>
 
+        {/* LOADING */}
+
+        {loading && products.length === 0 && (
+          <Box sx={{ display: "flex", justifyContent: "center", p: 4 }}>
+            <CircularProgress size={28} />
+          </Box>
+        )}
+
         {/* PRODUCT LIST */}
 
-        {filteredProducts.map((product) => (
-          <Box key={product.id} className="product-item">
-            <Box className="product-item-content">
-              {/* PRODUCT IMAGE AND DETAILS */}
+        {!loading &&
+          filteredProducts.map((product) => (
+            <Box key={product.id} className="product-item">
+              <Box className="product-item-content">
+                {/* IMAGE AND DETAILS */}
 
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={2}
-                className="product-information"
-              >
-                <Avatar
-                  src={getProductImage(product)}
-                  alt={product.name}
-                  variant="rounded"
-                  className="product-image"
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={2}
+                  className="product-information"
                 >
-                  <ImageOutlined />
-                </Avatar>
+                  <Avatar
+                    src={getProductImage(product)}
+                    alt={product.name}
+                    variant="rounded"
+                    className="product-image"
+                  >
+                    <ImageOutlined />
+                  </Avatar>
 
-                <Box>
-                  <Typography className="product-name">
-                    {product.name}
+                  <Box>
+                    <Typography className="product-name">
+                      {product.name}
+                    </Typography>
+
+                    <Typography className="product-description">
+                      {product.category} · Stock: {product.stockQuantity}
+                    </Typography>
+                  </Box>
+                </Stack>
+
+                {/* PRICE AND ACTIONS */}
+
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  className="product-actions"
+                >
+                  <Typography className="product-price">
+                    €{Number(product.price).toFixed(2)}
                   </Typography>
 
-                  <Typography className="product-description">
-                    {product.category} · Stock: {product.stockQuantity}
-                  </Typography>
-                </Box>
-              </Stack>
+                  <Chip
+                    label={product.active ? "Active" : "Inactive"}
+                    className={
+                      product.active
+                        ? "product-chip active-chip"
+                        : "product-chip inactive-chip"
+                    }
+                  />
 
-              {/* PRICE AND ACTIONS */}
+                  <IconButton
+                    onClick={() => handleViewDetails(product)}
+                    className="view-product-icon"
+                    title="View product details"
+                  >
+                    <VisibilityOutlined />
+                  </IconButton>
 
-              <Stack
-                direction="row"
-                alignItems="center"
-                className="product-actions"
-              >
-                <Typography className="product-price">
-                  €{Number(product.price).toFixed(0)}
-                </Typography>
+                  <IconButton
+                    onClick={() => handleEditProduct(product)}
+                    className="edit-product-icon"
+                    aria-label="Edit product"
+                  >
+                    <EditOutlined />
+                  </IconButton>
 
-                <Chip
-                  label={product.active ? "Active" : "Inactive"}
-                  className={
-                    product.active
-                      ? "product-chip active-chip"
-                      : "product-chip inactive-chip"
-                  }
-                />
+                  <IconButton
+                    onClick={() => handleDeleteProduct(product.id)}
+                    className="delete-product-icon"
+                    aria-label="Delete product"
+                  >
+                    <Delete />
+                  </IconButton>
+                </Stack>
+              </Box>
 
-                <IconButton
-                  onClick={() => handleViewDetails(product)}
-                  className="view-product-icon"
-                  title="View product details"
-                >
-                  <VisibilityOutlined />
-                </IconButton>
-
-                <IconButton
-                  onClick={() => handleEditProduct(product)}
-                  className="edit-product-icon"
-                  aria-label="Edit product"
-                >
-                  <EditOutlined />
-                </IconButton>
-
-                <IconButton
-                  onClick={() => handleDeleteProduct(product.id)}
-                  className="delete-product-icon"
-                  aria-label="Delete product"
-                  sx={{ width: 20, height: 20, gap: 4 }}
-                >
-                  <Delete />
-                </IconButton>
-              </Stack>
+              <Divider className="product-divider" />
             </Box>
+          ))}
 
-            <Divider className="product-divider" />
-          </Box>
-        ))}
-
-        {filteredProducts.length === 0 && (
+        {!loading && filteredProducts.length === 0 && (
           <Typography className="no-products">No products found.</Typography>
         )}
       </Box>
 
-      {/* ADD / EDIT PRODUCT DIALOG */}
+      {/* ADD / EDIT DIALOG */}
 
       <Dialog
         open={openDialog}
@@ -539,6 +614,12 @@ export default function BeekeeperProducts() {
 
         <DialogContent sx={{ px: 2, py: 1 }}>
           <Stack spacing={1.2} mt={0.5}>
+            {error && (
+              <Alert severity="error" onClose={() => setError("")}>
+                {error}
+              </Alert>
+            )}
+
             {/* IMAGE UPLOAD */}
 
             <Box className="product-upload-area">
@@ -614,26 +695,6 @@ export default function BeekeeperProducts() {
               onChange={handleChange}
               size="small"
               sx={compactFieldSx}
-              slotProps={{
-                select: {
-                  MenuProps: {
-                    sx: {
-                      "& .MuiPaper-root": {
-                        maxHeight: 120,
-                      },
-                      "& .MuiList-root": {
-                        padding: "2px 0",
-                      },
-                      "& .MuiMenuItem-root": {
-                        minHeight: "unset",
-                        height: 24,
-                        fontSize: 11,
-                        padding: "2px 8px",
-                      },
-                    },
-                  },
-                },
-              }}
             >
               {categories.map((category) => (
                 <MenuItem key={category} value={category}>
@@ -641,6 +702,7 @@ export default function BeekeeperProducts() {
                 </MenuItem>
               ))}
             </TextField>
+
             {/* PRICE AND STOCK */}
 
             <Stack direction="row" spacing={2}>
@@ -675,7 +737,7 @@ export default function BeekeeperProducts() {
               />
             </Stack>
 
-            {/* WEIGHT AND ORIGIN */}
+            {/* WEIGHT, ORIGIN AND BRAND */}
 
             <Stack direction="row" spacing={2}>
               <TextField
@@ -709,6 +771,7 @@ export default function BeekeeperProducts() {
                 sx={compactFieldSx}
               />
             </Stack>
+
             {/* STATUS */}
 
             <TextField
@@ -742,6 +805,7 @@ export default function BeekeeperProducts() {
             onClick={handleCloseDialog}
             color="inherit"
             className="cancel-button"
+            disabled={loading}
           >
             Cancel
           </Button>
@@ -750,8 +814,15 @@ export default function BeekeeperProducts() {
             variant="contained"
             onClick={handleSaveProduct}
             className="add-product-button"
+            disabled={loading}
           >
-            {editingProduct ? "Update Product" : "Save Product"}
+            {loading ? (
+              <CircularProgress size={18} color="inherit" />
+            ) : editingProduct ? (
+              "Update Product"
+            ) : (
+              "Save Product"
+            )}
           </Button>
         </DialogActions>
       </Dialog>
@@ -768,7 +839,7 @@ export default function BeekeeperProducts() {
         {selectedProduct && (
           <>
             <DialogTitle className="details-dialog-header">
-              <Typography variant="h8" fontWeight={600}>
+              <Typography variant="h6" fontWeight={600}>
                 Product Details
               </Typography>
 

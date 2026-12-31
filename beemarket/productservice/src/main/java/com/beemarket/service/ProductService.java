@@ -141,31 +141,32 @@ public class ProductService implements ProductServiceInterface {
         productRepository.deleteByName(name);
     }
 
-    public Product updateProductRequest(ProductRequest productRequest) {
-        Optional<Product> productOptional = productRepository.findById(productRequest.getId());
+    public Product updateProductRequest(
+            ProductRequest updatedProduct,
+            MultipartFile productImage
+    ) throws Exception {
 
-        if (!productOptional.isPresent()) {
-            throw new DataNotFoundException("Product cannot be found!");
+        Product existingProduct = productRepository
+                .findById(updatedProduct.getId())
+                .orElseThrow(() -> new DataNotFoundException("Product not found"));
+
+        // Update product fields
+        existingProduct.setName(updatedProduct.getName());
+        existingProduct.setDescription(updatedProduct.getDescription());
+        existingProduct.setPrice(updatedProduct.getPrice());
+        existingProduct.setStockQuantity(updatedProduct.getStockQuantity());
+        existingProduct.setWeightInGrams(updatedProduct.getWeightInGrams());
+        existingProduct.setOrigin(updatedProduct.getOrigin());
+        existingProduct.setBrandName(updatedProduct.getBrandName());
+        existingProduct.setActive(updatedProduct.isActive());
+
+        // Update image only if a new image was uploaded
+        if (productImage != null && !productImage.isEmpty()) {
+            existingProduct.setProductImage(productImage.getBytes());
+            existingProduct.setProductImageType(productImage.getContentType());
         }
 
-        Optional<Category> category = categoryRepository.findByName(productRequest.getCategory());
-        if (!category.isPresent()) {
-            throw new DataNotFoundException("Category cannot be found!");
-        }
-
-        Product product = productOptional.get();
-        product.setName(productRequest.getName());
-        product.setDescription(productRequest.getDescription());
-        product.setPrice(productRequest.getPrice());
-        product.setOrigin(productRequest.getOrigin());
-        product.setBrandName(productRequest.getBrandName());
-        product.setStockQuantity(productRequest.getStockQuantity());
-        product.setWeightInGrams(productRequest.getWeightInGrams());
-        product.setBeekeeperId(productRequest.getBeekeeperId());
-        product.setActive(productRequest.isActive());
-        product.setCategory(category.get());
-
-        return productRepository.save(product);
+        return productRepository.save(existingProduct);
     }
     @Override
     public Product updateProduct(Product updateProduct) throws DataNotFoundException {
