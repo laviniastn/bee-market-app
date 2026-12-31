@@ -267,7 +267,34 @@ const headProductsCells = [
     label: "Category",
     width: "100px",
   },
+  {
+    id: "beekeeperId",
+    numeric: true,
+    disablePadding: false,
+    label: "BeeKeeper ID",
+    width: "100px",
+  },
+  {
+    id: "creationDate",
+    numeric: true,
+    disablePadding: false,
+    label: "Creation Date",
+    width: "50px",
+  },
 ];
+
+const formatDate = (date) => {
+  if (!date) return "";
+
+  return new Date(date).toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+};
 
 const formatProducts = (products) => {
   return products.map((product) => ({
@@ -277,6 +304,8 @@ const formatProducts = (products) => {
     brandName: product.brandName,
     origin: product.origin,
     category: product.category?.name || "",
+    beekeeperId: product.beekeeperId,
+    creationDate: formatDate(product.createdAt),
   }));
 };
 
