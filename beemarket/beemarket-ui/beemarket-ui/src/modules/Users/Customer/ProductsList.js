@@ -120,6 +120,20 @@ export default function ProductsList({ onAddToCart, onViewProduct }) {
     setPage(1);
   };
 
+  const getProductImage = (product) => {
+    const image = product.productImage || product.image;
+
+    if (!image) return honey;
+
+    // Already formatted as a data URL
+    if (image.startsWith("data:")) return image;
+
+    const imageType =
+      product.productImageType || product.imageType || "image/png";
+
+    return `data:${imageType};base64,${image}`;
+  };
+
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
@@ -445,11 +459,16 @@ export default function ProductsList({ onAddToCart, onViewProduct }) {
                       <Box sx={{ position: "relative", overflow: "hidden" }}>
                         <CardMedia
                           component="img"
-                          image={honey}
+                          image={getProductImage(product)}
                           alt={product.name}
                           onClick={() => handleViewProduct(product)}
+                          onError={(event) => {
+                            event.currentTarget.onerror = null;
+                            event.currentTarget.src = honey;
+                          }}
                           sx={{
                             height: { xs: 105, sm: 120, md: 130 },
+                            width: "100%",
                             objectFit: "cover",
                             cursor: "pointer",
                           }}
